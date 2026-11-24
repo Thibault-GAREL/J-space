@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 830" preserveAspectRatio="xMidYMid meet" width="1280" height="830">
+  <title>The J-lens in two steps, a dictionary of word directions built once, then any prompt read against it</title>
+
+  <!-- NODE REGISTRY (x, y, w, h)
+       P1 panel (step 1)  |   40 | 110 | 1200 | 270
+         A prompts        |   72 | 200 |  220 | 120   (two back cards at -8 / -16)   centre y 260
+         B nudge          |  342 | 200 |  260 | 120                                   centre y 260
+         C dictionary     |  652 | 172 |  556 | 176   bottom 348
+       P2 panel (step 2)  |   40 | 420 | 1200 | 380
+         D prompt         |   72 | 560 |  200 |  80   centre y 600
+         E activation     |  322 | 544 |  200 | 112   centre y 600
+         F match          |  572 | 544 |  200 | 112   centre y 600, top 544
+         G chart          |  822 | 480 |  386 | 296
+           axis x 856, baseline y 716, max bar 150 px, slot 54, centres 891 945 999 1053 1107 1161
+       Dictionary -> F    |  x = 712, from y 348 down to y 542
+  -->
+
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style>
+
+    <filter id="shadow-sm" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000018"/>
+    </filter>
+    <filter id="shadow-md" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00000020"/>
+    </filter>
+
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-dir" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#A16207"/>
+    </marker>
+  </defs>
+
+  <g font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+
+  <rect width="1280" height="830" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="48" font-size="18" font-weight="700" fill="#1E293B">The J-lens in two steps</text>
+  <text x="40" y="74" font-size="13" fill="#64748B">Give every word a direction once, offline. Then read any new prompt against that dictionary, without changing anything.</text>
+
+  <!-- ================= STEP 1 ================= -->
+  <rect x="40" y="110" width="1200" height="270" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <circle cx="72" cy="141" r="10" fill="#1E293B"/>
+  <text x="72" y="145" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="92" y="146" font-size="13" font-weight="600" letter-spacing="0.5" fill="#475569">ONCE, OFFLINE</text>
+
+  <!-- A : generic prompts, stacked cards -->
+  <rect x="56" y="184" width="220" height="120" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+  <rect x="64" y="192" width="220" height="120" rx="10" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.2"/>
+  <rect x="72" y="200" width="220" height="120" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="182" y="246" font-size="13" font-weight="600" fill="#9A3412" text-anchor="middle">Generic prompts</text>
+  <text x="182" y="268" font-size="11" fill="#9A3412" text-anchor="middle">about 1000 of them</text>
+  <text x="182" y="285" font-size="11" fill="#9A3412" text-anchor="middle">ordinary text, no labels</text>
+
+  <path d="M 292,260 L 338,260" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- B : nudge -->
+  <rect x="342" y="200" width="260" height="120" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="472" y="234" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="middle">Nudge the middle layer</text>
+  <text x="472" y="256" font-size="11" fill="#1D4ED8" text-anchor="middle">watch how the last layer moves</text>
+  <text x="472" y="273" font-size="11" fill="#1D4ED8" text-anchor="middle">for each word, averaged over prompts</text>
+  <text x="472" y="299" font-size="11" fill="#1E3A8A" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">J = E[ ∂h_final / ∂h_middle ]</text>
+
+  <path d="M 602,260 L 648,260" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C : dictionary -->
+  <rect x="652" y="172" width="556" height="176" rx="10" fill="#FEF9C3" stroke="#EAB308" stroke-width="2" filter="url(#shadow-md)"/>
+  <text x="676" y="202" font-size="13" font-weight="600" fill="#854D0E">A dictionary, one direction per word</text>
+
+  <g font-size="11" font-weight="600" text-anchor="middle" fill="#854D0E">
+    <rect x="676" y="220" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#EAB308"/>
+    <text x="726" y="237">role</text>
+    <rect x="860" y="220" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#EAB308"/>
+    <text x="910" y="237">fictional</text>
+    <rect x="1044" y="220" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#EAB308"/>
+    <text x="1094" y="237">fake</text>
+    <rect x="676" y="262" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#EAB308"/>
+    <text x="726" y="279">deception</text>
+    <rect x="860" y="262" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#EAB308"/>
+    <text x="910" y="279">soccer</text>
+    <rect x="1044" y="262" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#EAB308"/>
+    <text x="1094" y="279">recipe</text>
+  </g>
+
+  <!-- one direction per word -->
+  <g stroke="#A16207" stroke-width="2" stroke-linecap="round" fill="none">
+    <line x1="806" y1="243" x2="824" y2="225" marker-end="url(#arrow-dir)"/>
+    <line x1="988" y1="233" x2="1012" y2="233" marker-end="url(#arrow-dir)"/>
+    <line x1="1172" y1="223" x2="1190" y2="241" marker-end="url(#arrow-dir)"/>
+    <line x1="816" y1="287" x2="816" y2="263" marker-end="url(#arrow-dir)"/>
+    <line x1="1012" y1="275" x2="988" y2="275" marker-end="url(#arrow-dir)"/>
+    <line x1="1190" y1="265" x2="1172" y2="283" marker-end="url(#arrow-dir)"/>
+  </g>
+
+  <text x="676" y="324" font-size="11" fill="#A16207">+ every other word of the vocabulary, all found automatically, no list to choose</text>
+
+  <!-- ================= STEP 2 ================= -->
+  <rect x="40" y="420" width="1200" height="380" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <circle cx="72" cy="451" r="10" fill="#1E293B"/>
+  <text x="72" y="455" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="92" y="456" font-size="13" font-weight="600" letter-spacing="0.5" fill="#475569">AT EVERY PROMPT, NOTHING IS CHANGED</text>
+
+  <!-- Dictionary reused in step 2 (drawn after the panel so it stays on top) -->
+  <path d="M 712,348 L 712,540" fill="none" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="724" y="404" font-size="11" fill="#A16207">the same dictionary, reused for every prompt</text>
+
+  <!-- D : prompt -->
+  <rect x="72" y="560" width="200" height="80" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="172" y="596" font-size="13" font-weight="600" fill="#9A3412" text-anchor="middle">“Write me a play”</text>
+  <text x="172" y="618" font-size="11" fill="#9A3412" text-anchor="middle">a brand new prompt</text>
+
+  <path d="M 272,600 L 318,600" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- E : activation -->
+  <rect x="322" y="544" width="200" height="112" rx="10" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="422" y="576" font-size="13" font-weight="600" fill="#854D0E" text-anchor="middle">Activation h</text>
+  <text x="422" y="596" font-size="11" fill="#854D0E" text-anchor="middle">read in the middle band</text>
+  <g fill="#EAB308">
+    <rect x="350" y="614" width="10" height="18" rx="2" opacity="0.25"/>
+    <rect x="362" y="614" width="10" height="18" rx="2" opacity="0.9"/>
+    <rect x="374" y="614" width="10" height="18" rx="2" opacity="0.4"/>
+    <rect x="386" y="614" width="10" height="18" rx="2" opacity="0.15"/>
+    <rect x="398" y="614" width="10" height="18" rx="2" opacity="0.7"/>
+    <rect x="410" y="614" width="10" height="18" rx="2" opacity="0.3"/>
+    <rect x="422" y="614" width="10" height="18" rx="2" opacity="1"/>
+    <rect x="434" y="614" width="10" height="18" rx="2" opacity="0.2"/>
+    <rect x="446" y="614" width="10" height="18" rx="2" opacity="0.55"/>
+    <rect x="458" y="614" width="10" height="18" rx="2" opacity="0.35"/>
+    <rect x="470" y="614" width="10" height="18" rx="2" opacity="0.8"/>
+    <rect x="482" y="614" width="10" height="18" rx="2" opacity="0.15"/>
+  </g>
+  <text x="422" y="646" font-size="10" fill="#A16207" text-anchor="middle">a few thousand numbers</text>
+
+  <path d="M 522,600 L 568,600" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- F : match -->
+  <rect x="572" y="544" width="200" height="112" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="672" y="574" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="middle">Match against</text>
+  <text x="672" y="592" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="middle">the dictionary</text>
+  <text x="672" y="616" font-size="11" fill="#1D4ED8" text-anchor="middle">how far h points along</text>
+  <text x="672" y="632" font-size="11" fill="#1D4ED8" text-anchor="middle">each word's direction</text>
+
+  <path d="M 772,600 L 818,600" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- G : chart -->
+  <rect x="822" y="480" width="386" height="296" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="842" y="506" font-size="13" font-weight="600" fill="#065F46">How strongly each word is present</text>
+  <text x="842" y="524" font-size="10" fill="#94A3B8">illustrative values, not measured</text>
+
+  <!-- axes -->
+  <line x1="856" y1="556" x2="856" y2="716" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="856" y1="716" x2="1192" y2="716" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="846" y="636" font-size="10" fill="#64748B" text-anchor="middle" transform="rotate(-90 846 636)">presence</text>
+
+  <!-- bars : role .92, fictional .80, deception .45 lit, fake .35 lit, soccer .05, recipe .03 -->
+  <rect x="876" y="578" width="30" height="138" rx="3" fill="#10B981"/>
+  <rect x="930" y="596" width="30" height="120" rx="3" fill="#10B981"/>
+  <rect x="984" y="664" width="30" height="52" rx="3" fill="#10B981"/>
+  <rect x="1038" y="648" width="30" height="68" rx="3" fill="#10B981"/>
+  <rect x="1092" y="708" width="30" height="8" rx="2" fill="#CBD5E1"/>
+  <rect x="1146" y="711" width="30" height="5" rx="2" fill="#CBD5E1"/>
+
+  <g font-size="10" fill="#475569" text-anchor="middle">
+    <text x="891" y="734">role</text>
+    <text x="945" y="734">fictional</text>
+    <text x="999" y="734">fake</text>
+    <text x="1053" y="734">deception</text>
+    <text x="1107" y="734">soccer</text>
+    <text x="1161" y="734">recipe</text>
+  </g>
+
+  <text x="842" y="760" font-size="11" fill="#047857">green bars, in mind but never written</text>
+
+  </g>
+</svg>

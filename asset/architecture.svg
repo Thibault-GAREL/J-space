@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 800" preserveAspectRatio="xMidYMid meet" width="1360" height="800">
+  <title>Reading the thoughts a model never says, the residual stream, the J-space band and the J-lens</title>
+
+  <!-- NODE REGISTRY (x, y, w, h)
+       LEFT panel   |   40 | 110 |  560 | 590      flow top to bottom
+         Input      |  140 | 168 |  420 |  44     centre y 190
+         Early      |  140 | 236 |  420 |  72     centre y 272
+         J band     |  140 | 332 |  420 | 164     centre y 414
+         Last       |  140 | 520 |  420 |  72     centre y 556
+         Output     |  140 | 616 |  420 |  48     centre y 640
+         Rail       |  x = 100, from y 190 down to y 640, add nodes at 272 / 414 / 556
+       RIGHT panel  |  640 | 110 |  680 | 590
+         Fit        |  832 | 168 |  296 |  80     bottom centre (980, 248)
+         A (h)      |  672 | 340 |  176 |  96     centre y 388 (inside J band 332..496)
+         B (J)      |  892 | 340 |  176 |  96
+         C (W_U)    | 1112 | 340 |  176 |  96     bottom centre (1200, 436)
+         Words      |  672 | 476 |  616 |  84
+         Formula    |  672 | 584 |  616 |  92
+       NOTE         |   40 | 724 | 1280 |  44
+  -->
+
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style>
+
+    <filter id="shadow-sm" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000018"/>
+    </filter>
+    <filter id="shadow-md" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00000020"/>
+    </filter>
+
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-rail" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 0, 12 5, 0 10" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-yellow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#CA8A04"/>
+    </marker>
+    <marker id="mini-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M0,0 L5,2.5 L0,5 Z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <g font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+
+  <!-- Background -->
+  <rect width="1360" height="800" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="48" font-size="18" font-weight="700" fill="#1E293B">Reading the thoughts a model never says</text>
+  <text x="40" y="74" font-size="13" fill="#64748B">The J-lens reads the residual stream in the middle layers, and the model's own Jacobian translates it into words.</text>
+
+  <!-- ============ LEFT PANEL : inside the model ============ -->
+  <rect x="40" y="110" width="560" height="590" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="140" y="146" font-size="13" font-weight="600" letter-spacing="0.5" fill="#475569">INSIDE THE MODEL, TOP TO BOTTOM</text>
+
+  <!-- Residual stream rail : input left edge -> down -> output left edge -->
+  <path d="M 140,190 L 120,190 Q 100,190 100,210 L 100,620 Q 100,640 120,640 L 138,640"
+        fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-rail)"/>
+
+  <!-- Rail label + badge 1 -->
+  <circle cx="70" cy="332" r="10" fill="#1E293B"/>
+  <text x="70" y="336" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="74" y="426" font-size="11" font-weight="600" letter-spacing="1" fill="#64748B" text-anchor="middle" transform="rotate(-90 74 426)">RESIDUAL STREAM</text>
+
+  <!-- Add nodes on the rail, linked to each band -->
+  <line x1="109" y1="272" x2="140" y2="272" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="109" y1="414" x2="140" y2="414" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="109" y1="556" x2="140" y2="556" stroke="#94A3B8" stroke-width="1.5"/>
+  <g stroke="#64748B" stroke-width="1.5">
+    <circle cx="100" cy="272" r="9" fill="#FFFFFF"/>
+    <line x1="95" y1="272" x2="105" y2="272"/><line x1="100" y1="267" x2="100" y2="277"/>
+    <circle cx="100" cy="414" r="9" fill="#FFFFFF"/>
+    <line x1="95" y1="414" x2="105" y2="414"/><line x1="100" y1="409" x2="100" y2="419"/>
+    <circle cx="100" cy="556" r="9" fill="#FFFFFF"/>
+    <line x1="95" y1="556" x2="105" y2="556"/><line x1="100" y1="551" x2="100" y2="561"/>
+  </g>
+
+  <!-- Input -->
+  <rect x="140" y="168" width="420" height="44" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="350" y="195" font-size="13" font-weight="600" fill="#9A3412" text-anchor="middle">Input tokens</text>
+
+  <!-- Early layers -->
+  <rect x="140" y="236" width="420" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="164" y="266" font-size="13" font-weight="600" fill="#1E293B">Early layers</text>
+  <text x="164" y="286" font-size="11" fill="#64748B">tokens and syntax, the lens only reads noise here</text>
+
+  <!-- J-space band -->
+  <rect x="140" y="332" width="420" height="164" rx="10" fill="#FEF9C3" stroke="#EAB308" stroke-width="2" filter="url(#shadow-md)"/>
+  <circle cx="176" cy="380" r="10" fill="#1E293B"/>
+  <text x="176" y="384" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="196" y="385" font-size="13" font-weight="600" fill="#854D0E">Middle band, the J-space</text>
+  <text x="164" y="410" font-size="11" fill="#854D0E">a few dozen unspoken words at a time</text>
+  <text x="164" y="429" font-size="11" fill="#854D0E">attention and MLPs both read and write here</text>
+  <text x="164" y="452" font-size="10" fill="#A16207">about 100× more than ordinary directions</text>
+
+  <!-- stacked heads glyph (attention) -->
+  <g transform="translate(436,402)">
+    <g transform="translate(10,-10)" opacity="0.45">
+      <rect width="30" height="30" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+      <line x1="10" y1="0" x2="10" y2="30" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="20" y1="0" x2="20" y2="30" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="0" y1="10" x2="30" y2="10" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="0" y1="20" x2="30" y2="20" stroke="#3B82F6" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(5,-5)" opacity="0.7">
+      <rect width="30" height="30" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+      <line x1="10" y1="0" x2="10" y2="30" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="20" y1="0" x2="20" y2="30" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="0" y1="10" x2="30" y2="10" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="0" y1="20" x2="30" y2="20" stroke="#3B82F6" stroke-width="0.8"/>
+    </g>
+    <g>
+      <rect width="30" height="30" rx="3" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.4"/>
+      <line x1="10" y1="0" x2="10" y2="30" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="20" y1="0" x2="20" y2="30" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="0" y1="10" x2="30" y2="10" stroke="#3B82F6" stroke-width="0.8"/>
+      <line x1="0" y1="20" x2="30" y2="20" stroke="#3B82F6" stroke-width="0.8"/>
+    </g>
+  </g>
+  <text x="456" y="458" font-size="10" fill="#1D4ED8" text-anchor="middle">attention</text>
+
+  <!-- mini neural net glyph (MLP) -->
+  <g transform="translate(486,382)">
+    <line x1="16" y1="18" x2="47" y2="10" stroke="#C4B5FD" stroke-width="1.2" marker-end="url(#mini-arrow)"/>
+    <line x1="16" y1="18" x2="47" y2="30" stroke="#C4B5FD" stroke-width="1.2" marker-end="url(#mini-arrow)"/>
+    <line x1="16" y1="18" x2="47" y2="50" stroke="#C4B5FD" stroke-width="1.2" marker-end="url(#mini-arrow)"/>
+    <line x1="16" y1="42" x2="47" y2="10" stroke="#C4B5FD" stroke-width="1.2" marker-end="url(#mini-arrow)"/>
+    <line x1="16" y1="42" x2="47" y2="30" stroke="#C4B5FD" stroke-width="1.2" marker-end="url(#mini-arrow)"/>
+    <line x1="16" y1="42" x2="47" y2="50" stroke="#C4B5FD" stroke-width="1.2" marker-end="url(#mini-arrow)"/>
+    <circle cx="10" cy="18" r="6" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <circle cx="10" cy="42" r="6" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <circle cx="55" cy="10" r="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <circle cx="55" cy="30" r="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <circle cx="55" cy="50" r="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  </g>
+  <text x="518" y="458" font-size="10" fill="#6D28D9" text-anchor="middle">MLP</text>
+
+  <!-- Last layers -->
+  <rect x="140" y="520" width="420" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="164" y="550" font-size="13" font-weight="600" fill="#1E293B">Last layers</text>
+  <text x="164" y="570" font-size="11" fill="#64748B">concepts give way to the exact next word</text>
+
+  <!-- Output -->
+  <rect x="140" y="616" width="420" height="48" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="164" y="637" font-size="13" font-weight="600" fill="#065F46">Next token</text>
+  <text x="164" y="654" font-size="11" fill="#047857">the only thing we usually get to read</text>
+
+  <!-- ============ RIGHT PANEL : the J-lens ============ -->
+  <rect x="640" y="110" width="680" height="590" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <circle cx="682" cy="141" r="10" fill="#1E293B"/>
+  <text x="682" y="145" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="702" y="146" font-size="13" font-weight="600" letter-spacing="0.5" fill="#475569">THE J-LENS, ONE READ</text>
+
+  <!-- Step 1 : fit once (comment style) -->
+  <rect x="832" y="168" width="296" height="80" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="980" y="194" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Step 1, fitted once, offline</text>
+  <text x="980" y="214" font-size="11" fill="#64748B" text-anchor="middle">backprop through the remaining layers</text>
+  <text x="980" y="231" font-size="11" fill="#64748B" text-anchor="middle">on about 1000 generic prompts, averaged</text>
+  <path d="M 980,248 L 980,336" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 label -->
+  <text x="672" y="324" font-size="11" font-weight="600" fill="#475569">Step 2, at every prompt, just read</text>
+
+  <!-- Band -> A -->
+  <path d="M 560,388 L 668,388" fill="none" stroke="#CA8A04" stroke-width="2" marker-end="url(#arrow-yellow)"/>
+
+  <!-- A : activation -->
+  <rect x="672" y="340" width="176" height="96" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="760" y="370" font-size="13" font-weight="600" fill="#9A3412" text-anchor="middle">Activation h</text>
+  <text x="760" y="392" font-size="11" fill="#9A3412" text-anchor="middle">read at layer l</text>
+  <text x="760" y="409" font-size="11" fill="#9A3412" text-anchor="middle">for one token</text>
+
+  <path d="M 848,388 L 888,388" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- B : Jacobian -->
+  <rect x="892" y="340" width="176" height="96" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="980" y="370" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="middle">× J, the Jacobian</text>
+  <text x="980" y="392" font-size="11" fill="#1D4ED8" text-anchor="middle">the rest of the model</text>
+  <text x="980" y="409" font-size="11" fill="#1D4ED8" text-anchor="middle">as a single matrix</text>
+
+  <path d="M 1068,388 L 1108,388" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C : unembedding -->
+  <rect x="1112" y="340" width="176" height="96" rx="10" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="1200" y="370" font-size="13" font-weight="600" fill="#0E7490" text-anchor="middle">× W_U</text>
+  <text x="1200" y="392" font-size="11" fill="#0E7490" text-anchor="middle">the model's own</text>
+  <text x="1200" y="409" font-size="11" fill="#0E7490" text-anchor="middle">vector to word matrix</text>
+
+  <path d="M 1200,436 L 1200,472" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Words -->
+  <rect x="672" y="476" width="616" height="84" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <circle cx="706" cy="498" r="10" fill="#1E293B"/>
+  <text x="706" y="502" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="726" y="503" font-size="13" font-weight="600" fill="#065F46">Words it is thinking, never written</text>
+  <g font-size="11" font-weight="600" text-anchor="middle">
+    <rect x="696" y="520" width="58" height="24" rx="12" fill="#FFFFFF" stroke="#10B981"/>
+    <text x="725" y="536" fill="#065F46">fake</text>
+    <rect x="764" y="520" width="84" height="24" rx="12" fill="#FFFFFF" stroke="#10B981"/>
+    <text x="806" y="536" fill="#065F46">fictional</text>
+    <rect x="858" y="520" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#10B981"/>
+    <text x="906" y="536" fill="#065F46">disclaimer</text>
+  </g>
+  <text x="1264" y="536" font-size="11" fill="#047857" text-anchor="end">nothing trained, nothing re-run</text>
+
+  <!-- Formula card -->
+  <rect x="672" y="584" width="616" height="92" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="696" y="609" font-size="11" font-weight="600" letter-spacing="0.5" fill="#64748B">LOGIT LENS VS J-LENS</text>
+  <text x="696" y="635" font-size="12" font-weight="600" fill="#475569">logit lens</text>
+  <text x="792" y="635" font-size="12" fill="#1E293B" font-family="Consolas, 'Cascadia Mono', monospace">W_U · h</text>
+  <text x="1000" y="635" font-size="11" fill="#94A3B8">pretends J = I</text>
+  <text x="696" y="659" font-size="12" font-weight="600" fill="#1D4ED8">J-lens</text>
+  <text x="792" y="659" font-size="12" fill="#1E293B" font-family="Consolas, 'Cascadia Mono', monospace">W_U · norm(J · h)</text>
+  <text x="1000" y="659" font-size="12" fill="#1D4ED8" font-family="Consolas, 'Cascadia Mono', monospace">J = E[ ∂h_final / ∂h_l ]</text>
+
+  <!-- ============ NOTE ============ -->
+  <rect x="40" y="724" width="1280" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="64" y="751" font-size="12" fill="#475569"><tspan font-weight="600" fill="#1E293B">Remove the J-space</tspan> and the model still writes fluently, but multi-step reasoning drops to near zero.</text>
+
+  </g>
+</svg>
