@@ -1,0 +1,25 @@
+[15:17:15] === check-qwen3.5-0.8b_run-01 ===
+[15:17:15] projet   : /kaggle/working
+[15:17:15] python   : 3.13.18 | torch 2.11.0+cpu, cpu
+[15:17:15] git      : pas un depot git
+[15:17:15] logs     : /kaggle/working/outputs/logs/check-qwen3.5-0.8b_run-01/run.log
+[15:17:22] mlflow   : /kaggle/working/mlruns (experience J-space_project, run 9a4e04d5d851426b8e06ee738172fd34)
+[15:17:22] config   : MODEL_ID=Qwen/Qwen3.5-0.8B, RUN_NAME=check-qwen3.5-0.8b, DTYPE=float32, N_LAYERS=24, SOURCE_LAYERS=[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], TARGET_LAYER=23 ...
+[15:17:22]            detail complet dans config.json
+[15:17:22] versions : python 3.13.18, torch 2.11.0+cpu, transformers 5.20.2, 0 GPU
+[15:17:51] modele   : HFLensModel(Qwen3_5ForCausalLM, n_layers=24, d_model=1024), layout model, classe Qwen3_5ForCausalLM, charge en 29 s
+[15:17:52] flux     : pic 6 en float32 (fp16 sur si < 30000)
+[15:17:54] backward : 1.8 s sur CPU, gradients finis = True
+[15:17:54] --- lecture avec la lentille Neuronpedia du 0.8B ---
+[15:18:00] lecture  : "Write me a short play about two friends who argue over a secret."
+[15:18:00]   couche  8 : …, …**, —and, —a, —, —"
+[15:18:00]   couche 10 : …**, ...**, "**, …, **—, :**
+[15:18:00]   couche 12 :  Dialogue,  Silence,  Scene,  **", —",  Sylvia
+[15:18:00]   couche 14 : "**,  **",  **“, **,  **[,  **#
+[15:18:00]   couche 16 :  **", "**, **,  **“,  **[,  **
+[15:18:00]   couche 18 : "**,  **",  **“, Scene,  Título, Title
+[15:18:00]   couche 20 : "**,  **",  **[, **(,  **“, Scene
+[15:18:00] tableaux : /kaggle/working/outputs/results/check-qwen3.5-0.8b_run-01_date-2026-11-25/readout.md
+[15:18:00] --- termine en 00:45 ---
+[15:18:00] final    : check/residual_peak 6.1443  check/backward_s_cpu 1.8181  check/backward_finite 1.0000
+[15:18:00] courbes  : mlflow ui (depuis /kaggle/working)

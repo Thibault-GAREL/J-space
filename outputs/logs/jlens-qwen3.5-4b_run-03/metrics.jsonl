@@ -1,0 +1,18 @@
+{"t": 123.207, "model/residual_peak_fp16": 79.0625}
+{"step": 1, "t": 345.141, "fit/prompt_norm": 1.5197337187635953, "time/prompt_s": 217.98371694500003}
+{"step": 2, "t": 345.453, "fit/prompt_norm": 1.6102046449234924, "time/prompt_s": 221.65262626599997, "fit/mean_rel_change": 0.5040896534919739, "fit/window_mean_rel_change": 0.5040896534919739}
+{"step": 2, "t": 345.455, "time/round_s": 222.07429432868958}
+{"step": 3, "t": 569.457, "fit/prompt_norm": 1.7132170062083363, "time/prompt_s": 217.94786488600005, "fit/mean_rel_change": 0.30248358845710754, "fit/window_mean_rel_change": 0.4032866209745407}
+{"step": 4, "t": 569.752, "fit/prompt_norm": 1.4550239124471092, "time/prompt_s": 223.68654870399996, "fit/mean_rel_change": 0.2062768191099167, "fit/window_mean_rel_change": 0.337616687019666}
+{"step": 4, "t": 569.785, "time/round_s": 224.32935094833374}
+{"step": 5, "t": 793.924, "fit/prompt_norm": 1.5165956457776715, "time/prompt_s": 217.13812991600003, "fit/mean_rel_change": 0.16801567375659943, "fit/window_mean_rel_change": 0.2952164337038994}
+{"step": 6, "t": 794.228, "fit/prompt_norm": 1.6174117631030716, "time/prompt_s": 223.82815814900005, "fit/mean_rel_change": 0.13938646018505096, "fit/window_mean_rel_change": 0.2640504390001297}
+{"step": 6, "t": 794.254, "time/round_s": 224.46850633621216}
+{"step": 7, "t": 1018.123, "fit/prompt_norm": 1.5212547289125078, "time/prompt_s": 217.01242989600007, "fit/mean_rel_change": 0.12471011281013489, "fit/window_mean_rel_change": 0.24082705130179724}
+{"step": 8, "t": 1018.408, "fit/prompt_norm": 1.7576716076786743, "time/prompt_s": 223.56698226000003, "fit/mean_rel_change": 0.11702445149421692, "fit/window_mean_rel_change": 0.22314096561500005}
+{"step": 8, "t": 1018.417, "time/round_s": 224.16152596473694}
+{"step": 9, "t": 1242.284, "fit/prompt_norm": 1.6620081063737444, "time/prompt_s": 216.6616678549999, "fit/mean_rel_change": 0.09580651670694351, "fit/window_mean_rel_change": 0.20722415950149298}
+{"step": 10, "t": 1242.57, "fit/prompt_norm": 1.5222396836356855, "time/prompt_s": 223.16962640099996, "fit/mean_rel_change": 0.07224348932504654, "fit/window_mean_rel_change": 0.1922263072596656}
+{"step": 10, "t": 1242.58, "time/round_s": 223.77095365524292}
+{"t": 1243.151, "gpu/max_memory_mb_0": 9945.365234375}
+{"t": 1243.153, "gpu/max_memory_mb_1": 9937.240234375}

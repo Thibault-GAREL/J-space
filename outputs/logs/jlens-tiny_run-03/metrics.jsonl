@@ -1,0 +1,8 @@
+{"step": 5, "t": 2.833, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.5926782000024104, "fit/mean_rel_change": 0.0, "fit/window_mean_rel_change": 1.7126398077493832e-09}
+{"step": 6, "t": 2.84, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.5914847000094596, "fit/mean_rel_change": 7.006887958738162e-09, "fit/window_mean_rel_change": 4.04826912732877e-09}
+{"step": 6, "t": 2.85, "time/round_s": 0.6089720726013184}
+{"step": 7, "t": 2.882, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.028816000005463138, "fit/mean_rel_change": 9.42569933215509e-09, "fit/window_mean_rel_change": 5.4775290969644175e-09}
+{"step": 8, "t": 2.883, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.028893099995912053, "fit/mean_rel_change": 9.070839190883362e-09, "fit/window_mean_rel_change": 8.501142160592204e-09}
+{"step": 8, "t": 2.89, "time/round_s": 0.04020071029663086}
+{"t": 2.89, "gpu/max_memory_mb_0": 27.044921875}
+{"step": 8, "t": 2.9, "fit/n_prompts": 8, "fit/n_skipped": 0}

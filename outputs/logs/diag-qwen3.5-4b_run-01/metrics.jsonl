@@ -1,0 +1,4 @@
+{"t": 309.103, "diag/float16_p1_s_per_pass": 0.16444338178895618, "diag/float16_p1_peak_gb": 9.70431661605835, "diag/float16_p1_bad_passes": 2, "diag/float16_p1_passes": 1280}
+{"t": 346.96, "diag/bfloat16_p1_s_per_pass": 0.5906217704385014, "diag/bfloat16_p1_peak_gb": 9.70431661605835, "diag/bfloat16_p1_bad_passes": 0, "diag/bfloat16_p1_passes": 60}
+{"t": 351.864, "diag/float16_batched8_s_per_dim": 0.08780732750892639, "diag/float16_batched8_peak_gb": 8.838239192962646}
+{"t": 357.649, "diag/float16_batched32_s_per_dim": 0.08442484587430954, "diag/float16_batched32_peak_gb": 9.315441131591797}

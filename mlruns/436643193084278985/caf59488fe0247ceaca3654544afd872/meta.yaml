@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Loisir/Code_python/J-space_project/mlruns/436643193084278985/caf59488fe0247ceaca3654544afd872/artifacts
+end_time: 1795616117091
+entry_point_name: ''
+experiment_id: '436643193084278985'
+lifecycle_stage: active
+run_id: caf59488fe0247ceaca3654544afd872
+run_name: jlens-tiny_run-03
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795616116108
+status: 3
+tags: []
+user_id: garel

@@ -1,0 +1,170 @@
+[{"stream_name":"stdout","time":1.071602328,"data":"bootstrap : J-space_project, 4 CPU, budget 0.33 h, reprise=False\n"}
+,{"stream_name":"stdout","time":1.082087853,"data":"bootstrap : pip install mlflow-skinny==3.15.1\n"}
+,{"stream_name":"stdout","time":10.532076028,"data":"bootstrap : pret en 9 s, lancement de kaggle_diag.py\n"}
+,{"stream_name":"stdout","time":16.634075024,"data":"[15:38:32] === diag-qwen3.5-4b_run-01 ===\n"}
+,{"stream_name":"stdout","time":16.634106856,"data":"[15:38:32] projet   : /kaggle/working\n"}
+,{"stream_name":"stdout","time":16.916250613,"data":"[15:38:32] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)\n"}
+,{"stream_name":"stdout","time":16.935955805,"data":"[15:38:32] git      : pas un depot git\n"}
+,{"stream_name":"stdout","time":16.935980538,"data":"[15:38:32] logs     : /kaggle/working/outputs/logs/diag-qwen3.5-4b_run-01/run.log\n"}
+,{"stream_name":"stderr","time":21.568908842,"data":"2026/11/25 15:38:37 INFO mlflow.tracking.fluent: Experiment with name 'J-space_project' does not exist. Creating a new experiment.\n"}
+,{"stream_name":"stdout","time":22.506772903,"data":"[15:38:38] mlflow   : /kaggle/working/mlruns (experience J-space_project, run 19fe51bc7ce84fc888cc27b0a6046c31)\n"}
+,{"stream_name":"stdout","time":22.508019521,"data":"[15:38:38] config   : MODEL_ID=Qwen/Qwen3.5-4B, RUN_NAME=jlens-qwen3.5-4b, DTYPE=float16, N_LAYERS=32, SOURCE_LAYERS=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], TARGET_LAYER=31 ...\n"}
+,{"stream_name":"stdout","time":22.508039082,"data":"[15:38:38]            detail complet dans config.json\n"}
+,{"stream_name":"stderr","time":23.210769395,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":27.576939736,"data":"[15:38:43] gpus     : [device(type='cuda', index=0), device(type='cuda', index=1)], bf16 supporte = True\n"}
+,{"stream_name":"stderr","time":98.25809261,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:47\u003c00:47, 47.76s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:47\u003c00:00, 23.88s/it]\n"}
+,{"stream_name":"stderr","time":104.256455544,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:02\u003c16:11,  2.28s/it]\rLoading weights:  30%|███       | 128/426 [00:02\u003c00:04, 74.15it/s]\rLoading weights:  44%|████▍     | 189/426 [00:02\u003c00:02, 84.87it/s]\rLoading weights:  53%|█████▎    | 227/426 [00:03\u003c00:02, 87.17it/s]\rLoading weights:  60%|█████▉    | 254/426 [00:03\u003c00:01, 88.84it/s]\rLoading weights:  65%|██████▍   | 275/426 [00:03\u003c00:01, 94.39it/s]\rLoading weights:  69%|██████▉   | 293/426 [00:04\u003c00:01, 92.36it/s]\rLoading weights:  72%|███████▏  | 308/426 [00:04\u003c00:01, 93.78it/s]\rLoading weights:  76%|███████▌  | 322/426 [00:04\u003c00:01, 98.90it/s]\rLoading weights:  79%|███████▉  | 336/426 [00:04\u003c00:00, 93.37it/s]\rLoading weights:  82%|████████▏ | 348/426 [00:04\u003c00:00, 93.75it/s]\rLoading weights:  84%|████████▍ | 359/426 [00:04\u003c00:00, 86.84it/s]\rLoading weights:  87%|████████▋ | 371/426 [00:04\u003c00:00, 93.09it/s]\rLoading weights:  90%|████████▉ | 383/426 [00:04\u003c00:00, 95.39it/s]\rLoading weights:  93%|█████████▎| 397/426 [00:05\u003c00:00, 97.16it/s]\rLoading weights:  96%|█████████▋| 411/426 [00:05\u003c00:00, 98.19it/s]\rLoading weights: 100%|█████████▉| 424/426 [00:05\u003c00:00, 98.84it/s]\rLoading weights: 100%|██████████| 426/426 [00:05\u003c00:00, 79.08it/s]\n"}
+,{"stream_name":"stdout","time":104.489515505,"data":"[15:40:00] modele   : float16 sur cuda:0 en 77 s, memoire 7.8 Go\n"}
+,{"stream_name":"stderr","time":108.068405454,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:00\u003c01:54,  3.70it/s]\rLoading weights:   6%|▋         | 27/426 [00:00\u003c00:04, 89.75it/s]\rLoading weights:  11%|█         | 46/426 [00:00\u003c00:03, 122.24it/s]\rLoading weights:  18%|█▊        | 75/426 [00:00\u003c00:02, 168.26it/s]\rLoading weights:  23%|██▎       | 96/426 [00:00\u003c00:01, 178.64it/s]\rLoading weights:  28%|██▊       | 119/426 [00:00\u003c00:01, 191.98it/s]\rLoading weights:  34%|███▍      | 146/426 [00:00\u003c00:01, 208.21it/s]\rLoading weights:  40%|███▉      | 170/426 [00:01\u003c00:01, 207.30it/s]\rLoading weights:  46%|████▌     | 195/426 [00:01\u003c00:01, 218.83it/s]\rLoading weights:  51%|█████     | 218/426 [00:01\u003c00:00, 211.07it/s]\rLoading weights:  56%|█████▋    | 240/426 [00:01\u003c00:00, 207.08it/s]\rLoading weights:  62%|██████▏   | 263/426 [00:01\u003c00:00, 210.48it/s]\rLoading weights:  68%|██████▊   | 291/426 [00:01\u003c00:00, 224.02it/s]\rLoading weights:  74%|███████▎  | 314/426 [00:01\u003c00:00, 211.59it/s]\rLoading weights:  80%|████████  | 342/426 [00:01\u003c00:00, 226.95it/s]\rLoading weights:  86%|████████▌ | 365/426 [00:01\u003c00:00, 207.58it/s]\rLoading weights:  93%|█████████▎| 395/426 [00:02\u003c00:00, 221.95it/s]\rLoading weights:  98%|█████████▊| 418/426 [00:02\u003c00:00, 210.80it/s]\rLoading weights: 100%|██████████| 426/426 [00:02\u003c00:00, 193.81it/s]\n"}
+,{"stream_name":"stdout","time":108.143472782,"data":"[15:40:03] modele   : bfloat16 sur cuda:1 en 4 s, memoire 7.8 Go\n"}
+,{"stream_name":"stdout","time":108.14350499,"data":"[15:40:03] --- prompt 1, celui qui a donne un Jacobien non fini ---\n"}
+,{"stream_name":"stderr","time":108.657973824,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":111.770625969,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":112.9599696,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:335.)\n"}
+,{"stream_name":"stderr","time":112.960031043,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stdout","time":325.736767574,"data":"[15:43:41] float16_p1 : 1280 passages, 0.164 s par passage (dim_batch 2), memoire pic 9.7 Go, 2 passages non finis [0, 93], couches touchees [10, 11, 12, 13, 14, 15]\n"}
+,{"stream_name":"stdout","time":326.271017803,"data":"[15:43:41] float16_p1 : gradients dans l'ordre du backward (nom, max fini, nb non finis)\n"}
+,{"stream_name":"stdout","time":326.27104328,"data":"[15:43:41]   L31                          max  1.000e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271050105,"data":"[15:43:41]   L31.mlp                      max  1.000e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271054842,"data":"[15:43:41]   L31.post_attention_layernorm max  1.104e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271077805,"data":"[15:43:41]   L31.self_attn                max  1.015e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271082734,"data":"[15:43:41]   L31.input_layernorm          max  1.052e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271099129,"data":"[15:43:41]   L30                          max  1.748e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271103657,"data":"[15:43:41]   L30.mlp                      max  1.748e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271107838,"data":"[15:43:41]   L30.post_attention_layernorm max  5.684e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271977839,"data":"[15:43:41]   L30.linear_attn              max  2.107e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271994539,"data":"[15:43:41]   L30.input_layernorm          max  1.074e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.271999616,"data":"[15:43:41]   L29                          max  2.102e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272004163,"data":"[15:43:41]   L29.mlp                      max  2.102e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272008048,"data":"[15:43:41]   L29.post_attention_layernorm max  4.895e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272012262,"data":"[15:43:41]   L29.linear_attn              max  2.508e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272016401,"data":"[15:43:41]   L29.input_layernorm          max  2.417e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272020586,"data":"[15:43:41]   L28                          max  2.215e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272024655,"data":"[15:43:41]   L28.mlp                      max  2.215e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272028882,"data":"[15:43:41]   L28.post_attention_layernorm max  2.568e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.2720334,"data":"[15:43:41]   L28.linear_attn              max  2.488e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272037739,"data":"[15:43:41]   L28.input_layernorm          max  3.994e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272042364,"data":"[15:43:41]   L27                          max  2.578e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272046435,"data":"[15:43:41]   L27.mlp                      max  2.578e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272050372,"data":"[15:43:41]   L27.post_attention_layernorm max  1.570e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.27205446,"data":"[15:43:41]   L27.self_attn                max  3.604e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.27205941,"data":"[15:43:41]   L27.input_layernorm          max  2.223e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272063307,"data":"[15:43:41]   L26                          max  7.344e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272067855,"data":"[15:43:41]   L26.mlp                      max  7.344e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272072299,"data":"[15:43:41]   L26.post_attention_layernorm max  1.193e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272076675,"data":"[15:43:41]   L26.linear_attn              max  7.785e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272081052,"data":"[15:43:41]   L26.input_layernorm          max  4.932e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272086311,"data":"[15:43:41]   L25                          max  7.906e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272090313,"data":"[15:43:41]   L25.mlp                      max  7.906e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272103199,"data":"[15:43:41]   L25.post_attention_layernorm max  5.605e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272107247,"data":"[15:43:41]   L25.linear_attn              max  8.312e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272111113,"data":"[15:43:41]   L25.input_layernorm          max  3.042e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272114795,"data":"[15:43:41]   L24                          max  8.500e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272118836,"data":"[15:43:41]   L24.mlp                      max  8.500e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272125076,"data":"[15:43:41]   L24.post_attention_layernorm max  7.354e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.27212975,"data":"[15:43:41]   L24.linear_attn              max  8.773e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272133963,"data":"[15:43:41]   L24.input_layernorm          max  3.577e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272138104,"data":"[15:43:41]   L23                          max  8.906e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272142435,"data":"[15:43:41]   L23.mlp                      max  8.906e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272146982,"data":"[15:43:41]   L23.post_attention_layernorm max  6.719e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272151307,"data":"[15:43:41]   L23.self_attn                max  9.180e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272155384,"data":"[15:43:41]   L23.input_layernorm          max  3.022e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272159435,"data":"[15:43:41]   L22                          max  9.320e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272163765,"data":"[15:43:41]   L22.mlp                      max  9.320e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272168583,"data":"[15:43:41]   L22.post_attention_layernorm max  7.432e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272172771,"data":"[15:43:41]   L22.linear_attn              max  9.227e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272177008,"data":"[15:43:41]   L22.input_layernorm          max  4.146e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272180989,"data":"[15:43:41]   L21                          max  9.242e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272185033,"data":"[15:43:41]   L21.mlp                      max  9.242e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272189225,"data":"[15:43:41]   L21.post_attention_layernorm max  7.534e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272193534,"data":"[15:43:41]   L21.linear_attn              max  9.492e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272198189,"data":"[15:43:41]   L21.input_layernorm          max  4.773e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272202537,"data":"[15:43:41]   L20                          max  9.586e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.27220661,"data":"[15:43:41]   L20.mlp                      max  9.586e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272210837,"data":"[15:43:41]   L20.post_attention_layernorm max  7.104e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272215201,"data":"[15:43:41]   L20.linear_attn              max  1.040e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272219833,"data":"[15:43:41]   L20.input_layernorm          max  2.344e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272224092,"data":"[15:43:41]   L19                          max  1.024e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272228372,"data":"[15:43:41]   L19.mlp                      max  1.024e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272240927,"data":"[15:43:41]   L19.post_attention_layernorm max  7.871e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272245953,"data":"[15:43:41]   L19.self_attn                max  1.070e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272250268,"data":"[15:43:41]   L19.input_layernorm          max  4.548e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272254407,"data":"[15:43:41]   L18                          max  1.058e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272259841,"data":"[15:43:41]   L18.mlp                      max  1.058e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272264191,"data":"[15:43:41]   L18.post_attention_layernorm max  1.249e+00  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272272419,"data":"[15:43:41]   L18.linear_attn              max  1.178e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272328631,"data":"[15:43:41]   L18.input_layernorm          max  5.820e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.27234845,"data":"[15:43:41]   L17                          max  1.227e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272377028,"data":"[15:43:41]   L17.mlp                      max  1.227e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272397505,"data":"[15:43:41]   L17.post_attention_layernorm max  6.997e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.27244224,"data":"[15:43:41]   L17.linear_attn              max  1.311e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272451905,"data":"[15:43:41]   L17.input_layernorm          max  4.294e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272508763,"data":"[15:43:41]   L16                          max  1.425e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272528913,"data":"[15:43:41]   L16.mlp                      max  1.425e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272535263,"data":"[15:43:41]   L16.post_attention_layernorm max  9.951e-01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272548149,"data":"[15:43:41]   L16.linear_attn              max  1.541e+01  non finis 0\n"}
+,{"stream_name":"stdout","time":326.272627399,"data":"[15:43:41]   L16.input_layernorm          max  2.605e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272636144,"data":"[15:43:41]   L15                          max  3.221e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272650539,"data":"[15:43:41]   L15.mlp                      max  3.221e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272676729,"data":"[15:43:41]   L15.post_attention_layernorm max  2.622e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272728144,"data":"[15:43:41]   L15.self_attn                max  3.318e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272736516,"data":"[15:43:41]   L15.input_layernorm          max  2.466e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.27276789,"data":"[15:43:41]   L14                          max  3.271e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.27279106,"data":"[15:43:41]   L14.mlp                      max  3.271e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272842233,"data":"[15:43:41]   L14.post_attention_layernorm max  2.969e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272960448,"data":"[15:43:41]   L14.linear_attn              max  3.389e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.272981653,"data":"[15:43:41]   L14.input_layernorm          max  1.415e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.27299413,"data":"[15:43:41]   L13                          max  3.398e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273108411,"data":"[15:43:41]   L13.mlp                      max  3.398e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273117679,"data":"[15:43:41]   L13.post_attention_layernorm max  1.978e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273171844,"data":"[15:43:41]   L13.linear_attn              max  3.549e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273179449,"data":"[15:43:41]   L13.input_layernorm          max  1.504e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273251934,"data":"[15:43:41]   L12                          max  3.492e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273260348,"data":"[15:43:41]   L12.mlp                      max  3.492e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273295785,"data":"[15:43:41]   L12.post_attention_layernorm max  2.219e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273303474,"data":"[15:43:41]   L12.linear_attn              max  3.857e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.27332428,"data":"[15:43:41]   L12.input_layernorm          max  3.013e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.27335618,"data":"[15:43:41]   L11                          max  3.816e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273429946,"data":"[15:43:41]   L11.mlp                      max  3.816e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273436618,"data":"[15:43:41]   L11.post_attention_layernorm max  2.390e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273440728,"data":"[15:43:41]   L11.self_attn                max  4.098e+00  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.273474049,"data":"[15:43:41]   L11.input_layernorm          max  1.846e-01  non finis 327680  \u003c== NON FINI\n"}
+,{"stream_name":"stdout","time":326.274280465,"data":"[15:43:41]   source L10 : positions non finies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] ...\n"}
+,{"stream_name":"stdout","time":326.274751236,"data":"[15:43:41]   source L11 : positions non finies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] ...\n"}
+,{"stream_name":"stdout","time":326.275226999,"data":"[15:43:41]   source L12 : positions non finies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] ...\n"}
+,{"stream_name":"stdout","time":326.275653109,"data":"[15:43:41]   source L13 : positions non finies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] ...\n"}
+,{"stream_name":"stdout","time":326.276156149,"data":"[15:43:41]   source L14 : positions non finies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] ...\n"}
+,{"stream_name":"stdout","time":326.276559158,"data":"[15:43:41]   source L15 : positions non finies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] ...\n"}
+,{"stream_name":"stdout","time":326.684993492,"data":"[15:43:42] float16_p1 echelle 1.0e+00 : fini=False [10, 11, 12, 13, 14, 15]\n"}
+,{"stream_name":"stdout","time":326.852300144,"data":"[15:43:42] float16_p1 echelle 1.6e-02 : fini=True \n"}
+,{"stream_name":"stdout","time":327.077369473,"data":"[15:43:42] float16_p1 echelle 2.4e-04 : fini=True , ecart relatif a la 1re echelle finie 6.30e-03\n"}
+,{"stream_name":"stdout","time":363.593564145,"data":"[15:44:19] bfloat16_p1 : 60 passages, 0.591 s par passage (dim_batch 2), memoire pic 9.7 Go, 0 passages non finis [], couches touchees []\n"}
+,{"stream_name":"stdout","time":365.104271324,"data":"[15:44:20] bfloat16_p1 echelle 1.0e+00 : fini=True \n"}
+,{"stream_name":"stdout","time":365.726281767,"data":"[15:44:21] bfloat16_p1 echelle 1.6e-02 : fini=True , ecart relatif a la 1re echelle finie 0.00e+00\n"}
+,{"stream_name":"stdout","time":366.347944277,"data":"[15:44:21] bfloat16_p1 echelle 2.4e-04 : fini=True , ecart relatif a la 1re echelle finie 0.00e+00\n"}
+,{"stream_name":"stdout","time":366.412913303,"data":"[15:44:21] --- forward unique + cotangentes groupees ---\n"}
+,{"stream_name":"stdout","time":368.497819111,"data":"[15:44:24] float16 is_grads_batched 8 dims : 0.70 s, 0.088 s par dim, memoire pic 8.8 Go, ecart relatif a la replication 2.85e-03\n"}
+,{"stream_name":"stdout","time":374.28263072,"data":"[15:44:29] float16 is_grads_batched 32 dims : 2.70 s, 0.084 s par dim, memoire pic 9.3 Go, ecart relatif a la replication 2.02e-03\n"}
+,{"stream_name":"stdout","time":380.902999908,"data":"[15:44:36] bfloat16 is_grads_batched 8 dims : ECHEC AcceleratorError: CUDA error: an illegal memory access was encountered\n"}
+,{"stream_name":"stdout","time":380.903050265,"data":"Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stdout","time":380.903058436,"data":"CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be inco\n"}
+,{"stream_name":"stderr","time":380.903589105,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":380.904140493,"data":"  File \"kaggle_diag.py\", line 202, in try_batched\n"}
+,{"stream_name":"stderr","time":380.904160682,"data":"    finite = bool(torch.isfinite(batched_rows).all() and torch.isfinite(replicated_rows).all())\n"}
+,{"stream_name":"stderr","time":380.904167253,"data":"                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":380.904172829,"data":"torch.AcceleratorError: CUDA error: an illegal memory access was encountered\n"}
+,{"stream_name":"stderr","time":380.904177786,"data":"Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stderr","time":380.904183763,"data":"CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\n"}
+,{"stream_name":"stderr","time":380.904189662,"data":"For debugging consider passing CUDA_LAUNCH_BLOCKING=1\n"}
+,{"stream_name":"stderr","time":380.904194795,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stderr","time":380.904200566,"data":"\n"}
+,{"stream_name":"stdout","time":380.904644136,"data":"[15:44:36] --- termine en 06:04 ---\n"}
+,{"stream_name":"stdout","time":380.904917455,"data":"[15:44:36] final    : diag/float16_p1_s_per_pass 0.1644  diag/float16_p1_peak_gb 9.7043  diag/float16_p1_bad_passes 2.0000  diag/float16_p1_passes 1.280e+03  diag/bfloat16_p1_s_per_pass 0.5906  diag/bfloat16_p1_peak_gb 9.7043  diag/bfloat16_p1_bad_passes 0.0000  diag/bfloat16_p1_passes 60.0000  diag/float16_batched8_s_per_dim 0.0878  diag/float16_batched8_peak_gb 8.8382  diag/float16_batched32_s_per_dim 0.0844  diag/float16_batched32_peak_gb 9.3154\n"}
+,{"stream_name":"stdout","time":380.904931672,"data":"[15:44:36] courbes  : mlflow ui (depuis /kaggle/working)\n"}
+,{"stream_name":"stderr","time":388.442569509,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":388.442640409,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":388.655218913,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":388.655244209,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":389.486722832,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":390.042205739,"data":"[NbConvertApp] Writing 351968 bytes to __results__.html\n"}
+]

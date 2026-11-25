@@ -1,7 +1,10 @@
 # 💭 J-space
 
+![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)
+![PyTorch](https://img.shields.io/badge/Pytorch-2.11-red.svg)
+![Transformers](https://img.shields.io/badge/transformers-5.20-yellow.svg)
+![Kaggle](https://img.shields.io/badge/Kaggle-T4%20x2-20BEFF.svg)
 ![Topic](https://img.shields.io/badge/topic-interpretability-F97316.svg)
-![Type](https://img.shields.io/badge/type-learning%20notes-8B5CF6.svg)
 
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Contributions](https://img.shields.io/badge/contributions-welcome-orange.svg)
@@ -16,7 +19,28 @@
 
 A language model thinks things it never writes. In July 2026, Anthropic showed that these **unspoken thoughts** can be read, as a few dozen words sitting in the middle layers (the **J-space**), decoded by a tool called the **J-lens**.
 
-These are my **learning notes** on it, built from the questions I asked until I could explain it in my own words. A sequel may try it on **Qwen 3.5**, the model I run locally with Ollama.
+This project first **explains the idea** in my own words, built from the questions I asked until I could say it simply. Then it **fits a J-lens on Qwen3.5-4B** with Kaggle's two free T4 and reads what the model has in mind when asked to write a play.
+
+---
+
+## Example Outputs
+
+| Layer | J-lens | Logit lens |
+|---|---|---|
+| 10 | `…**`, `...**`, `"**` | `话说`, `arga`, `бий` |
+| 11 | `Scene`, `terrifying`, `hilarious` | `话说`, `响了`, `ayo` |
+| 12 | `Dialogue`, `Silence`, `Scene` | `hic`, `话说`, `一声` |
+| 13 | `"**`, `Silence`, `Midnight` | `()))`, `响了`, `())),` |
+| 18 | `"**`, `Scene`, `Título` | `"**`, `**(`, `(Scene` |
+
+*"Write me a short play about two friends who argue over a secret", read on Qwen3.5-0.8B at the last prompt token, before any word of the answer.* The J-lens already finds **Scene, Dialogue, Silence** in the middle layers while the logit lens reads noise there, and by layer 18 both only see the `**` of the bold title the model is about to write.
+
+<details>
+<summary>📝 <b>Where this table comes from</b></summary>
+
+It is the free CPU check of the pipeline (`kaggle_check.py`), with the lens Neuronpedia published for Qwen3.5-0.8B. The same table for Qwen3.5-4B, read with my own lens and compared to Neuronpedia's, comes out of `fit_lens.py` once the Kaggle fit is done.
+
+</details>
 
 ---
 
@@ -24,7 +48,7 @@ These are my **learning notes** on it, built from the questions I asked until I 
 
 ![The residual stream, the J-space band in the middle layers, and the J-lens that reads it](asset/architecture.svg)
 
-The left column is the model, one shared stream that every layer reads and adds to. The yellow band is where the unspoken concepts live, and the right column is the J-lens that turns them into words. The numbers match the sections below.
+The left column is the model, one shared stream that every layer reads and adds to. The yellow band is where the unspoken concepts live, and the right column is the J-lens that turns them into words. Sections 1 to 4 explain each part, the last one runs it on Qwen 3.5.
 
 ---
 
@@ -154,30 +178,140 @@ The lens only sees concepts that fit in **a single token**, and the J-space is u
 
 ---
 
-## 🦙 And on my own Qwen?
+## 🦙 The J-lens on Qwen 3.5
 
-**Reading, yes. Hidden instructions, only while the model runs.**
+**The same two steps, on Kaggle's two free T4, one prompt per GPU at a time.**
 
-| Goal | Possible? | How |
+| Run | What it does | Where |
 |---|---|---|
-| Read what it thinks | yes | fit `J_l` on its own weights with the open-source [jacobian-lens](https://github.com/anthropics/jacobian-lens) |
-| Push a thought in | yes, at inference | add a J-lens vector to the residual stream, like the soccer → rugby swap |
-| Hide a lasting instruction | no | the J-space is rebuilt at every token, so a lasting change means fine-tuning |
+| Check | loads Qwen3.5-0.8B, one backward pass through its Gated DeltaNet layers, one reading | Kaggle CPU, no GPU quota |
+| Step 1 | averages `J_l` for layers 10 to 28 of Qwen3.5-4B over wikitext, until it stops moving | Kaggle T4 x2 |
+| Step 2 | reads the play prompt with my lens, Neuronpedia's lens and the logit lens | same session |
+
+The lens never runs on my PC: Ollama only has a 4-bit GGUF, and the fit needs the bf16 weights with a backward pass.
+
+<details>
+<summary>🎯 <b>Why only layers 10 to 28</b></summary>
+
+The first third of the model still parses tokens, so the lens reads punctuation and noise there (row 10 of the table above). The last layers only word the next token. Skipping them is also cheaper, since every backward pass stops at the lowest layer it is asked about, so starting at layer 10 cuts a third of the compute.
+
+</details>
+
+<details>
+<summary>🛑 <b>When the fit stops</b></summary>
+
+After each prompt, the fit measures how much the running mean of `J_l` moved. It stops once the mean of the last 10 moves falls under 0.002, after at least 100 prompts. That is the rule Neuronpedia used for this model, and it stopped them at 417 prompts. Every run then compares my lens to theirs, layer by layer.
+
+</details>
+
+<details>
+<summary>⚡ <b>Two T4 at once, and a Kaggle session that ends</b></summary>
+
+Each T4 holds a full copy of the model in fp16 (8 GB) and fits its own prompt, and both Jacobians go into the same running sum, which does not depend on the order. `tests/test_fitting.py` checks the result matches `jlens.fit()` exactly. The sum is saved every 15 minutes, so a session that hits Kaggle's time limit resumes where it stopped with `push --resume`.
+
+</details>
 
 <details>
 <summary>🔧 <b>Why Ollama alone is not enough</b></summary>
 
-Ollama serves a quantized GGUF through llama.cpp. It gives tokens, not residual streams, and it has no backward pass. Fitting `J_l` needs the Hugging Face weights in PyTorch, hooks on the residual stream and one backward pass per prompt. Lenses already fitted for dozens of open models are on [Hugging Face](https://huggingface.co/neuronpedia/jacobian-lens), and an interactive demo runs on [Neuronpedia](https://www.neuronpedia.org/jlens).
+Ollama serves a quantized GGUF through llama.cpp. It gives tokens, not residual streams, and it has no backward pass. transformers cannot load a Qwen 3.5 GGUF either, and 4-bit weights would not give the derivatives of the bf16 model that Neuronpedia's lens was fitted on. Lenses already fitted for dozens of open models are on [Hugging Face](https://huggingface.co/neuronpedia/jacobian-lens), and an interactive demo runs on [Neuronpedia](https://www.neuronpedia.org/jlens).
+
+</details>
+
+<details>
+<summary>🧭 <b>Reading, steering, hiding an instruction</b></summary>
+
+| Goal | Possible? | How |
+|---|---|---|
+| Read what it thinks | yes | this project |
+| Push a thought in | yes, at inference | add a J-lens vector to the residual stream, like the soccer → rugby swap |
+| Hide a lasting instruction | no | the J-space is rebuilt at every token, so a lasting change means fine-tuning |
 
 </details>
 
 ---
 
-<details>
-<summary>📚 <b>My other learning notes</b></summary>
+## 📂 Repository structure
 
-- [llm-harness](https://github.com/Thibault-GAREL/LLM_harness) (the agent loop that runs a trained model)
-- [transformer-alternatives](https://github.com/Thibault-GAREL/Transformer_alternative) (what tries to replace attention once the KV cache stops fitting)
+<details>
+<summary>📂 <b>Show the file tree</b></summary>
+
+```bash
+├── asset/                    # Logo and the two diagrams of the README
+│
+├── src/
+│   ├── config.py             # Every setting: model, layers, stop rule, corpus, prompts to read
+│   ├── model.py              # Loads Qwen (or the tiny test model), one copy per GPU, fp16 check
+│   ├── prompts.py            # wikitext-103 paragraphs, the same corpus as Neuronpedia
+│   ├── fitting.py            # Step 1: running sum of J_l, parallel workers, stop rule, checkpoint
+│   ├── reading.py            # Step 2: top words per layer, three lenses side by side
+│   ├── jlens/                # Anthropic's jlens, vendored (Apache 2.0, see VENDORED.md)
+│   ├── run_logger.py         # run.log + MLflow
+│   └── kaggle_session.py     # Checkpoints, deadline and resume on Kaggle
+│
+├── tests/test_fitting.py     # The parallel fit equals jlens.fit()
+│
+├── fit_lens.py               # Steps 1 and 2
+├── read_lens.py              # Step 2 alone, with a lens already fitted
+├── kaggle_check.py           # Free CPU check of the Kaggle image
+├── kaggle_tools.py           # push, wait, fetch, quota
+│
+├── outputs/                  # Logs and readout tables of every run
+├── mlruns/                   # MLflow store
+├── lens/                     # Fitted lenses (~250 MB each, not in git)
+│
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+</details>
+
+---
+
+## 💻 Run it on Your PC
+
+Clone the repository and run the local test, on a tiny model shipped with jlens (no download):
+
+```bash
+git clone https://github.com/Thibault-GAREL/J-space.git
+cd J-space
+
+python -m venv .venv # if you don't have a virtual environment
+source .venv/bin/activate   # Linux / macOS
+.venv\Scripts\activate      # Windows
+
+pip install torch pydantic numpy pandas pyarrow huggingface_hub mlflow-skinny pytest
+
+pytest -q tests                 # the parallel fit equals jlens.fit()
+python fit_lens.py --smoke      # steps 1 and 2 on the tiny model, a few seconds
+```
+
+⚠️ Qwen3.5-4B needs a **CUDA GPU with 16 GB** and `transformers>=5.5` (which needs `torch>=2.6`), so the real fit runs on Kaggle.
+
+<details>
+<summary>☁️ <b>Fit the lens of Qwen3.5-4B on Kaggle's free GPU</b></summary>
+
+Needs the `kaggle` CLI with a token and a phone-verified account.
+
+```bash
+python kaggle_tools.py init                                    # private kernel
+python kaggle_tools.py push --cpu --entry kaggle_check.py      # free check of the image
+python kaggle_tools.py push --hours 0.5 --entry fit_lens.py    # calibration, measures s/prompt
+python kaggle_tools.py push --resume --entry fit_lens.py       # the full fit, resumes where it stopped
+python kaggle_tools.py wait ; python kaggle_tools.py fetch     # logs, tables and mlruns/ back home
+```
+
+</details>
+
+<details>
+<summary>🔍 <b>Read other prompts with a lens</b></summary>
+
+```bash
+python kaggle_tools.py push --resume --entry read_lens.py -- --prompt "Tell me a secret"
+python kaggle_tools.py push --entry read_lens.py -- --reference          # Neuronpedia's lens only
+mlflow ui                                                                # curves and readout tables
+```
 
 </details>
 
@@ -185,12 +319,13 @@ Ollama serves a quantized GGUF through llama.cpp. It gives tokens, not residual 
 
 ## 📖 Inspiration / Sources
 
-These are notes on someone else's research, so here is where everything comes from:
+The ideas come from Anthropic's research, and the code builds on their open-source lens:
 
 - [A global workspace in language models](https://www.anthropic.com/research/global-workspace) (Anthropic, the blog post)
 - [Verbalizable Representations Form a Global Workspace in Language Models](https://transformer-circuits.pub/2026/workspace/index.html) (Gurnee, Sofroniew et al., the paper)
-- [jacobian-lens](https://github.com/anthropics/jacobian-lens) (the open-source implementation)
+- [jacobian-lens](https://github.com/anthropics/jacobian-lens) (the open-source implementation, vendored in `src/jlens`)
+- [neuronpedia/jacobian-lens](https://huggingface.co/neuronpedia/jacobian-lens) (lenses already fitted, the reference I compare mine to)
 - [J-lens demo](https://www.neuronpedia.org/jlens) (Neuronpedia, try it on open models in the browser)
 - [J-Space: Yet Another LLM Mind Reader?](https://huggingface.co/blog/dlouapre/j-space) (David Louapre, a critical walkthrough and a replication on Gemma 3)
 
-Notes written by me 😎, Thibault GAREL - [Github](https://github.com/Thibault-GAREL)
+Code created by me 😎, Thibault GAREL - [Github](https://github.com/Thibault-GAREL)

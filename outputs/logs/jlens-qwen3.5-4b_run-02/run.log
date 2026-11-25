@@ -1,0 +1,22 @@
+[15:24:55] === jlens-qwen3.5-4b_run-02 ===
+[15:24:55] projet   : /kaggle/working
+[15:24:56] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)
+[15:24:56] git      : pas un depot git
+[15:24:56] logs     : /kaggle/working/outputs/logs/jlens-qwen3.5-4b_run-02/run.log
+[15:25:01] mlflow   : /kaggle/working/mlruns (experience J-space_project, run b35d475ae5c5488985708a540ec057ba)
+[15:25:01] config   : MODEL_ID=Qwen/Qwen3.5-4B, RUN_NAME=jlens-qwen3.5-4b, DTYPE=float16, N_LAYERS=32, SOURCE_LAYERS=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], TARGET_LAYER=31 ...
+[15:25:01]            detail complet dans config.json
+[15:25:01] budget   : arret propre dans 20 min
+[15:25:01] --- donnees ---
+[15:25:07] prompts  : 1000 paragraphes generiques, 128 tokens chacun au plus
+[15:25:07] --- modele ---
+[15:26:33] modele   : Qwen/Qwen3.5-4B en float16, 2 copie(s) sur cuda:0, cuda:1, charge en 86 s
+[15:26:39] fp16     : pic du flux residuel 79 (limite sure 30000)
+[15:26:39] --- etape 1, fit de J_l ---
+[15:26:39] couches  : 10 a 28 vers la couche 31, 320 backward par prompt
+[15:26:39] arret    : moyenne des 10 derniers ecarts < 0.002, apres 100 prompts au moins
+[15:26:40] memoire  : GPU pleine, DIM_BATCH passe a 4, prompt refait
+[15:26:40]   fit   0%|          | 1/500 ETA 10:44   model/residual_peak_fp16 79.0625  fit/dim_batch 4.0000
+[15:30:06]   prompt 1 ignore : non finite Jacobian (fp16 overflow?)
+[15:33:32] ECHEC : RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+[15:33:32] dernier checkpoint garde, sortie propre pour que la version reste reutilisable

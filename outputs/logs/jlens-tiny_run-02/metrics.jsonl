@@ -1,0 +1,7 @@
+{"step": 1, "t": 2.955, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.6179800999962026}
+{"step": 2, "t": 2.968, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.6174236000078963, "fit/mean_rel_change": 0.0, "fit/window_mean_rel_change": 0.0}
+{"step": 2, "t": 2.972, "time/round_s": 0.6362259387969971}
+{"step": 3, "t": 2.999, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.027594500003033318, "fit/mean_rel_change": 0.0, "fit/window_mean_rel_change": 0.0}
+{"step": 4, "t": 2.999, "fit/prompt_norm": 1.0635123252868652, "time/prompt_s": 0.027339399995980784, "fit/mean_rel_change": 5.1379194232481495e-09, "fit/window_mean_rel_change": 1.7126398077493832e-09}
+{"step": 4, "t": 2.999, "time/round_s": 0.024149417877197266}
+{"t": 3.016, "gpu/max_memory_mb_0": 27.044921875}

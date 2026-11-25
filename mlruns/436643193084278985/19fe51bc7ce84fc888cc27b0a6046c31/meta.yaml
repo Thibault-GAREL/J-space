@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Loisir/Code_python/J-space_project/mlruns/436643193084278985/19fe51bc7ce84fc888cc27b0a6046c31/artifacts
+end_time: 1795617876497
+entry_point_name: ''
+experiment_id: '436643193084278985'
+lifecycle_stage: active
+run_id: 19fe51bc7ce84fc888cc27b0a6046c31
+run_name: diag-qwen3.5-4b_run-01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795617518087
+status: 3
+tags: []
+user_id: root

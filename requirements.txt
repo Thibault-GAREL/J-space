@@ -1,0 +1,15 @@
+# Local venv: pytorch_py312 (Python 3.12). The Kaggle image already has torch and transformers.
+#
+# Locally only the smoke test runs (tiny model shipped with jlens, no transformers needed).
+# Qwen3.5 itself runs on Kaggle: transformers 5.x calls torch.accelerator, which needs
+# torch 2.6 or newer, and pytorch_py312 still has torch 2.5.1.
+torch>=2.6
+transformers>=5.5        # qwen3_5 support, and the floor set by jlens
+huggingface_hub
+numpy
+pandas
+pyarrow                  # reads the wikitext parquet file
+pydantic>=2
+mlflow-skinny            # installed by the Kaggle bootstrap, RunLogger works without it
+pytest                   # tests/test_fitting.py
+# jlens is vendored in src/jlens (Apache 2.0), no install needed

@@ -1,0 +1,40 @@
+[{"stream_name":"stdout","time":1.198873668,"data":"bootstrap : J-space_project, 4 CPU, budget 0.83 h, reprise=False\n"}
+,{"stream_name":"stdout","time":1.211530772,"data":"bootstrap : pip install mlflow-skinny==3.15.1\n"}
+,{"stream_name":"stdout","time":12.714151837,"data":"bootstrap : pret en 12 s, lancement de kaggle_check.py\n"}
+,{"stream_name":"stdout","time":32.851052366,"data":"[15:17:15] === check-qwen3.5-0.8b_run-01 ===\n"}
+,{"stream_name":"stdout","time":32.851080235,"data":"[15:17:15] projet   : /kaggle/working\n"}
+,{"stream_name":"stdout","time":32.851085459,"data":"[15:17:15] python   : 3.13.18 | torch 2.11.0+cpu, cpu\n"}
+,{"stream_name":"stdout","time":32.893012813,"data":"[15:17:15] git      : pas un depot git\n"}
+,{"stream_name":"stdout","time":32.893040113,"data":"[15:17:15] logs     : /kaggle/working/outputs/logs/check-qwen3.5-0.8b_run-01/run.log\n"}
+,{"stream_name":"stderr","time":38.891501309,"data":"2026/11/25 15:17:21 INFO mlflow.tracking.fluent: Experiment with name 'J-space_project' does not exist. Creating a new experiment.\n"}
+,{"stream_name":"stdout","time":40.3236864,"data":"[15:17:22] mlflow   : /kaggle/working/mlruns (experience J-space_project, run 9a4e04d5d851426b8e06ee738172fd34)\n"}
+,{"stream_name":"stdout","time":40.325470883,"data":"[15:17:22] config   : MODEL_ID=Qwen/Qwen3.5-0.8B, RUN_NAME=check-qwen3.5-0.8b, DTYPE=float32, N_LAYERS=24, SOURCE_LAYERS=[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], TARGET_LAYER=23 ...\n"}
+,{"stream_name":"stdout","time":40.325508482,"data":"[15:17:22]            detail complet dans config.json\n"}
+,{"stream_name":"stdout","time":40.329094258,"data":"[15:17:22] versions : python 3.13.18, torch 2.11.0+cpu, transformers 5.20.2, 0 GPU\n"}
+,{"stream_name":"stderr","time":51.404208419,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":68.983355854,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/320 [00:00\u003c05:02,  1.05it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 332.43it/s]\n"}
+,{"stream_name":"stdout","time":69.164234338,"data":"[15:17:51] modele   : HFLensModel(Qwen3_5ForCausalLM, n_layers=24, d_model=1024), layout model, classe Qwen3_5ForCausalLM, charge en 29 s\n"}
+,{"stream_name":"stderr","time":69.307952458,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":69.458663745,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":70.112956446,"data":"[15:17:52] flux     : pic 6 en float32 (fp16 sur si \u003c 30000)\n"}
+,{"stream_name":"stdout","time":71.937619004,"data":"[15:17:54] backward : 1.8 s sur CPU, gradients finis = True\n"}
+,{"stream_name":"stdout","time":71.937650993,"data":"[15:17:54] --- lecture avec la lentille Neuronpedia du 0.8B ---\n"}
+,{"stream_name":"stdout","time":77.983896811,"data":"[15:18:00] lecture  : \"Write me a short play about two friends who argue over a secret.\"\n"}
+,{"stream_name":"stdout","time":77.983945342,"data":"[15:18:00]   couche  8 : …, …**, —and, —a, —, —\"\n"}
+,{"stream_name":"stdout","time":77.984862104,"data":"[15:18:00]   couche 10 : …**, ...**, \"**, …, **—, :**\n"}
+,{"stream_name":"stdout","time":77.984885819,"data":"[15:18:00]   couche 12 :  Dialogue,  Silence,  Scene,  **\", —\",  Sylvia\n"}
+,{"stream_name":"stdout","time":77.984909675,"data":"[15:18:00]   couche 14 : \"**,  **\",  **“, **,  **[,  **#\n"}
+,{"stream_name":"stdout","time":77.984915524,"data":"[15:18:00]   couche 16 :  **\", \"**, **,  **“,  **[,  **\n"}
+,{"stream_name":"stdout","time":77.984921667,"data":"[15:18:00]   couche 18 : \"**,  **\",  **“, Scene,  Título, Title\n"}
+,{"stream_name":"stdout","time":77.984927077,"data":"[15:18:00]   couche 20 : \"**,  **\",  **[, **(,  **“, Scene\n"}
+,{"stream_name":"stdout","time":77.990888557,"data":"[15:18:00] tableaux : /kaggle/working/outputs/results/check-qwen3.5-0.8b_run-01_date-2026-11-25/readout.md\n"}
+,{"stream_name":"stdout","time":77.991050022,"data":"[15:18:00] --- termine en 00:45 ---\n"}
+,{"stream_name":"stdout","time":77.991149257,"data":"[15:18:00] final    : check/residual_peak 6.1443  check/backward_s_cpu 1.8181  check/backward_finite 1.0000\n"}
+,{"stream_name":"stdout","time":77.991295654,"data":"[15:18:00] courbes  : mlflow ui (depuis /kaggle/working)\n"}
+,{"stream_name":"stderr","time":82.800836224,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":82.800875444,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":83.111003478,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":83.111030833,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":84.071898981,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":84.697440572,"data":"[NbConvertApp] Writing 346003 bytes to __results__.html\n"}
+]

@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Loisir/Code_python/J-space_project/mlruns/436643193084278985/9a4e04d5d851426b8e06ee738172fd34/artifacts
+end_time: 1795616280471
+entry_point_name: ''
+experiment_id: '436643193084278985'
+lifecycle_stage: active
+run_id: 9a4e04d5d851426b8e06ee738172fd34
+run_name: check-qwen3.5-0.8b_run-01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795616242795
+status: 3
+tags: []
+user_id: root
