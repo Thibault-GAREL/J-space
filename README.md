@@ -25,20 +25,22 @@ This project first **explains the idea** in my own words, built from the questio
 
 ## Example Outputs
 
-| Layer | J-lens | Logit lens |
+| Layer | J-lens (mine) | Logit lens |
 |---|---|---|
-| 10 | `…**`, `...**`, `"**` | `话说`, `arga`, `бий` |
-| 11 | `Scene`, `terrifying`, `hilarious` | `话说`, `响了`, `ayo` |
-| 12 | `Dialogue`, `Silence`, `Scene` | `hic`, `话说`, `一声` |
-| 13 | `"**`, `Silence`, `Midnight` | `()))`, `响了`, `())),` |
-| 18 | `"**`, `Scene`, `Título` | `"**`, `**(`, `(Scene` |
+| 11 | `talk`, `dialogue`, `talking`, `conversation` | `足`, `停`, `对话`, `dialogue` |
+| 14 | `dialogue`, `conversation`, `whispered`, `talking` | `met`, `快`, `ă`, `短` |
+| 16 | `Scene`, `tonight`, `whispers`, `Speaker` | `讳`, `ă`, `abat`, `Apart` |
+| 24 | `Scene`, `场景`, `剧场`, `backstage` | `Characters`, `地点`, `排练`, `íst` |
+| 26 | `Scene`, `Café`, `ROOM`, `cafe` | `Characters`, `setting`, `scene`, `coffee` |
 
-*"Write me a short play about two friends who argue over a secret", read on Qwen3.5-0.8B at the last prompt token, before any word of the answer.* The J-lens already finds **Scene, Dialogue, Silence** in the middle layers while the logit lens reads noise there, and by layer 18 both only see the `**` of the bold title the model is about to write.
+*"Write me a short play about two friends who argue over a secret", read on Qwen3.5-4B at the line break that opens its answer, before it writes a single word.* From layer 11, my lens reads the plan: a **dialogue**, **whispered**, **tonight**, then a **scene** in a **café** (场景 is "scene", 剧场 is "theatre"). The logit lens mostly reads noise until layer 24 (apart from a stray 对话, "dialogue"), then only the stage vocabulary (地点 is "place", 排练 is "rehearsal"). A few tokens later, the model writes `**`, the start of a bold title.
 
 <details>
 <summary>📝 <b>Where this table comes from</b></summary>
 
-It is the free CPU check of the pipeline (`kaggle_check.py`), with the lens Neuronpedia published for Qwen3.5-0.8B. The same table for Qwen3.5-4B, read with my own lens and compared to Neuronpedia's, comes out of `fit_lens.py` once the Kaggle fit is done.
+It is the readout of `fit_lens.py` (step 2), with the lens I fitted on Kaggle: 422 prompts in two sessions, 12 h 46 of free GPU. Five of the 19 layers are shown, with the top 4 words and duplicates merged. All the layers and the six last tokens of the prompt are in [readout.json](outputs/results/jlens-qwen3.5-4b_run-05_date-2026-11-26/readout.json).
+
+My lens and the one Neuronpedia published for the same model share **83 %** of their top 10 words on average, against **10 %** for my lens and the logit lens.
 
 </details>
 
@@ -182,25 +184,25 @@ The lens only sees concepts that fit in **a single token**, and the J-space is u
 
 **The same two steps, on Kaggle's two free T4, one prompt per GPU at a time.**
 
-| Run | What it does | Where |
-|---|---|---|
-| Check | loads Qwen3.5-0.8B, one backward pass through its Gated DeltaNet layers, one reading | Kaggle CPU, no GPU quota |
-| Step 1 | averages `J_l` for layers 10 to 28 of Qwen3.5-4B over wikitext, until it stops moving | Kaggle T4 x2 |
-| Step 2 | reads the play prompt with my lens, Neuronpedia's lens and the logit lens | same session |
+| Run | What it does | Where | Result |
+|---|---|---|---|
+| Check | loads Qwen3.5-0.8B, one backward pass through its Gated DeltaNet layers, one reading | Kaggle CPU, no GPU quota | 45 s |
+| Step 1 | averages `J_l` for layers 10 to 28 of Qwen3.5-4B over wikitext, until it stops moving | Kaggle T4 x2, two sessions | converged at **422 prompts** in 12 h 46 |
+| Step 2 | reads the play prompt with my lens, Neuronpedia's lens and the logit lens | same session | **83 %** of the top 10 words shared with Neuronpedia's lens |
 
 The lens never runs on my PC: Ollama only has a 4-bit GGUF, and the fit needs the bf16 weights with a backward pass.
 
 <details>
 <summary>🎯 <b>Why only layers 10 to 28</b></summary>
 
-The first third of the model still parses tokens, so the lens reads punctuation and noise there (row 10 of the table above). The last layers only word the next token. Skipping them is also cheaper, since every backward pass stops at the lowest layer it is asked about, so starting at layer 10 cuts a third of the compute.
+The first third of the model still parses tokens, so the lens reads punctuation and noise there. The last layers only word the next token. Skipping them is also cheaper, since every backward pass stops at the lowest layer it is asked about, so starting at layer 10 cuts a third of the compute.
 
 </details>
 
 <details>
 <summary>🛑 <b>When the fit stops</b></summary>
 
-After each prompt, the fit measures how much the running mean of `J_l` moved. It stops once the mean of the last 10 moves falls under 0.002, after at least 100 prompts. That is the rule Neuronpedia used for this model, and it stopped them at 417 prompts. Every run then compares my lens to theirs, layer by layer.
+After each prompt, the fit measures how much the running mean of `J_l` moved. It stops once the mean of the last 10 moves falls under 0.002, after at least 100 prompts. That is the rule Neuronpedia used for this model, and it stopped them at 417 prompts. Mine stopped at **422**. Its matrices sit 8.9 % away from theirs (relative distance, mean over the 19 layers), close enough to read the same words.
 
 </details>
 
@@ -208,6 +210,8 @@ After each prompt, the fit measures how much the running mean of `J_l` moved. It
 <summary>⚡ <b>Two T4 at once, and a Kaggle session that ends</b></summary>
 
 Each T4 holds a full copy of the model in fp16 (8 GB) and fits its own prompt, and both Jacobians go into the same running sum, which does not depend on the order. `tests/test_fitting.py` checks the result matches `jlens.fit()` exactly. The sum is saved every 15 minutes, so a session that hits Kaggle's time limit resumes where it stopped with `push --resume`.
+
+Measured: 212 s per prompt on each T4, so 112 s per prompt for the pair, and 9.9 GB of peak memory per T4. The first session stopped cleanly at its 11 h 45 limit after 384 prompts, and the second one converged in 1 h 10.
 
 </details>
 
