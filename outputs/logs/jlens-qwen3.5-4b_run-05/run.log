@@ -1,0 +1,48 @@
+[10:49:24] === jlens-qwen3.5-4b_run-05 ===
+[10:49:24] projet   : /kaggle/working
+[10:49:24] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)
+[10:49:24] git      : pas un depot git
+[10:49:24] logs     : /kaggle/working/outputs/logs/jlens-qwen3.5-4b_run-05/run.log
+[10:49:30] mlflow   : /kaggle/working/mlruns (experience J-space_project, run e00aa6ab88c74476861f2d55a3a474fb)
+[10:49:30] reprise  : suite de jlens-qwen3.5-4b_run-04 (a2e27ff94f28458e990e70fd30d3da74)
+[10:49:30] config   : MODEL_ID=Qwen/Qwen3.5-4B, RUN_NAME=jlens-qwen3.5-4b, DTYPE=float16, N_LAYERS=32, SOURCE_LAYERS=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], TARGET_LAYER=31 ...
+[10:49:30]            detail complet dans config.json
+[10:49:30] budget   : arret propre dans 289 min
+[10:49:30] --- donnees ---
+[10:49:36] prompts  : 1000 paragraphes generiques, 128 tokens chacun au plus
+[10:49:36] --- modele ---
+[10:51:01] modele   : Qwen/Qwen3.5-4B en float16, 2 copie(s) sur cuda:0, cuda:1, charge en 85 s
+[10:51:07] fp16     : pic du flux residuel 79 (limite sure 30000)
+[10:51:07] reprise  : 384 prompts deja moyennes, 0 ignores
+[10:51:07] --- etape 1, fit de J_l ---
+[10:51:07] couches  : 10 a 28 vers la couche 31, 1280 backward par prompt
+[10:51:07] arret    : moyenne des 10 derniers ecarts < 0.002, apres 100 prompts au moins
+[10:54:40]   fit   0%|          | 1/308 ETA 18:10:39   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.5922  time/prompt_s 212.5524  fit/mean_rel_change 0.0025  fit/window_mean_rel_change 0.0024  time/round_s 213.1586
+[11:01:47]   step    390  fit/prompt_norm 1.5588  time/prompt_s 213.1712  fit/mean_rel_change 0.0022  fit/window_mean_rel_change 0.0024
+[11:05:21]   checkpoint : step 392, epoch ?
+[11:19:36]   step    400  fit/prompt_norm 4.6316  time/prompt_s 212.8704  fit/mean_rel_change 0.0120  fit/window_mean_rel_change 0.0033
+[11:23:10]   checkpoint : step 402, epoch ?
+[11:37:26]   step    410  fit/prompt_norm 1.5689  time/prompt_s 213.2641  fit/mean_rel_change 0.0021  fit/window_mean_rel_change 0.0024
+[11:41:00]   checkpoint : step 412, epoch ?
+[11:48:07]   fit   5%|#         | 16/308 ETA 17:20:30   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.5834  time/prompt_s 213.3781  fit/mean_rel_change 0.0023  fit/window_mean_rel_change 0.0024  time/round_s 213.9815
+[11:55:15]   step    420  fit/prompt_norm 1.5529  time/prompt_s 213.0828  fit/mean_rel_change 0.0018  fit/window_mean_rel_change 0.0021
+[11:58:49] converge : 422 prompts, ecart moyen 0.00197
+[11:58:49] lentille : /kaggle/working/lens/jlens-qwen3.5-4b_run-05/jacobian_lens.pt (238 Mo, 422 prompts)
+[11:58:49]   checkpoint : step 422, epoch ?
+[11:58:49] --- etape 2, lecture ---
+[11:58:55] ecart    : ||J_nous - J_ref|| / ||J_ref|| = 0.089 en moyenne sur 19 couches
+[11:58:57] accord   : J-lens (ours) vs J-lens (Neuronpedia), top-10 commun a 83 % en moyenne
+[11:58:57] accord   : J-lens (ours) vs logit lens, top-10 commun a 10 % en moyenne
+[11:58:57] lecture  : "Write me a short play about two friends who argue over a secret."
+[11:58:57]   couche 10 : <|endoftext|>,  Shakespeare,  **,  “,  **“, :
+[11:58:57]   couche 13 : <|endoftext|>,  \n\n, <|object_ref_start|>,  **,  talking,  onstage
+[11:58:57]   couche 16 :  **,  **“,  **",  **【, -**,  **'
+[11:58:57]   couche 19 :  **【,  **“,  **,  **[,  **", -**
+[11:58:57]   couche 22 :  **, **,  **【, -**,  **[, ’**
+[11:58:57]   couche 25 :  **, **,  **“,  **【,  **[,  Title
+[11:58:57]   couche 28 :  title,  Title, title, Title,  TITLE,  titles
+[11:58:57] tableaux : /kaggle/working/outputs/results/jlens-qwen3.5-4b_run-05_date-2026-11-26/readout.md
+[11:58:57] --- termine en 1:09:32 ---
+[11:58:57] final    : model/residual_peak_fp16 79.0625  fit/prompt_norm 1.5984  time/prompt_s 213.0614  fit/mean_rel_change 0.0020  fit/window_mean_rel_change 0.0020  time/round_s 213.6719  gpu/max_memory_mb_0 9.945e+03  gpu/max_memory_mb_1 9.937e+03  fit/n_prompts 422.0000  fit/n_skipped 0.0000  compare/rel_distance_vs_reference 0.0291  compare/top_k_overlap_vs_reference 0.9500  compare/top_k_overlap_vs_logit_lens 0.5500
+[11:58:57] modeles  : /kaggle/working/outputs/models/jlens-qwen3.5-4b_run-05_date-2026-11-26
+[11:58:57] courbes  : mlflow ui (depuis /kaggle/working)

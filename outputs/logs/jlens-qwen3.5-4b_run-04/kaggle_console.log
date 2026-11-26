@@ -1,0 +1,130 @@
+[{"stream_name":"stdout","time":0.776121265,"data":"bootstrap : J-space_project, 4 CPU, budget 11.58 h, reprise=True\n"}
+,{"stream_name":"stdout","time":7.678441629,"data":"bootstrap : sorties precedentes reprises depuis /kaggle/input/j-space-project\n"}
+,{"stream_name":"stdout","time":7.686573029,"data":"bootstrap : pip install mlflow-skinny==3.15.1\n"}
+,{"stream_name":"stdout","time":16.01125263,"data":"bootstrap : pret en 15 s, lancement de fit_lens.py\n"}
+,{"stream_name":"stdout","time":25.242949002,"data":"reprise  : /kaggle/input/j-space-project/outputs/models/jlens-qwen3.5-4b_run-03_date-2026-11-25/checkpoint_last.pt (step 10, epoch ?)\n"}
+,{"stream_name":"stdout","time":25.274887208,"data":"[19:39:14] === jlens-qwen3.5-4b_run-04 ===\n"}
+,{"stream_name":"stdout","time":25.27492449,"data":"[19:39:14] projet   : /kaggle/working\n"}
+,{"stream_name":"stdout","time":25.525330803,"data":"[19:39:15] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)\n"}
+,{"stream_name":"stdout","time":25.544833713,"data":"[19:39:15] git      : pas un depot git\n"}
+,{"stream_name":"stdout","time":25.54485325,"data":"[19:39:15] logs     : /kaggle/working/outputs/logs/jlens-qwen3.5-4b_run-04/run.log\n"}
+,{"stream_name":"stderr","time":30.37751145,"data":"2026/11/25 19:39:20 INFO mlflow.system_metrics.system_metrics_monitor: Started monitoring system metrics.\n"}
+,{"stream_name":"stdout","time":30.377558457,"data":"[19:39:20] mlflow   : /kaggle/working/mlruns (experience J-space_project, run a2e27ff94f28458e990e70fd30d3da74)\n"}
+,{"stream_name":"stdout","time":30.385005353,"data":"[19:39:20] reprise  : suite de jlens-qwen3.5-4b_run-03 (50594a498dd648d89755bf1eda9403fd)\n"}
+,{"stream_name":"stdout","time":30.386755322,"data":"[19:39:20] config   : MODEL_ID=Qwen/Qwen3.5-4B, RUN_NAME=jlens-qwen3.5-4b, DTYPE=float16, N_LAYERS=32, SOURCE_LAYERS=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], TARGET_LAYER=31 ...\n"}
+,{"stream_name":"stdout","time":30.386790342,"data":"[19:39:20]            detail complet dans config.json\n"}
+,{"stream_name":"stdout","time":30.394250088,"data":"[19:39:20] budget   : arret propre dans 695 min\n"}
+,{"stream_name":"stdout","time":30.394271254,"data":"[19:39:20] --- donnees ---\n"}
+,{"stream_name":"stdout","time":35.479599741,"data":"[19:39:25] prompts  : 1000 paragraphes generiques, 128 tokens chacun au plus\n"}
+,{"stream_name":"stdout","time":35.479626504,"data":"[19:39:25] --- modele ---\n"}
+,{"stream_name":"stderr","time":52.297796059,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":101.996336373,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:46\u003c00:46, 46.62s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:46\u003c00:00, 23.31s/it]\n"}
+,{"stream_name":"stderr","time":107.67527004,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:01\u003c12:44,  1.80s/it]\rLoading weights:  28%|██▊       | 118/426 [00:01\u003c00:03, 83.89it/s]\rLoading weights:  39%|███▉      | 166/426 [00:02\u003c00:02, 97.05it/s]\rLoading weights:  47%|████▋     | 199/426 [00:02\u003c00:02, 94.26it/s]\rLoading weights:  52%|█████▏    | 222/426 [00:02\u003c00:02, 99.02it/s]\rLoading weights:  57%|█████▋    | 242/426 [00:03\u003c00:01, 99.17it/s]\rLoading weights:  61%|██████    | 258/426 [00:03\u003c00:01, 97.10it/s]\rLoading weights:  65%|██████▌   | 277/426 [00:03\u003c00:01, 98.59it/s]\rLoading weights:  68%|██████▊   | 291/426 [00:03\u003c00:01, 102.39it/s]\rLoading weights:  72%|███████▏  | 305/426 [00:03\u003c00:01, 102.80it/s]\rLoading weights:  75%|███████▍  | 318/426 [00:03\u003c00:01, 95.79it/s] \rLoading weights:  78%|███████▊  | 332/426 [00:03\u003c00:00, 102.38it/s]\rLoading weights:  81%|████████  | 345/426 [00:04\u003c00:00, 105.50it/s]\rLoading weights:  84%|████████▍ | 358/426 [00:04\u003c00:00, 108.99it/s]\rLoading weights:  87%|████████▋ | 371/426 [00:04\u003c00:00, 98.48it/s] \rLoading weights:  92%|█████████▏| 393/426 [00:04\u003c00:00, 121.33it/s]\rLoading weights:  95%|█████████▌| 406/426 [00:04\u003c00:00, 120.05it/s]\rLoading weights:  98%|█████████▊| 419/426 [00:04\u003c00:00, 98.94it/s] \rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 88.60it/s]\n"}
+,{"stream_name":"stderr","time":113.969812019,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:01\u003c14:00,  1.98s/it]\rLoading weights:  31%|███▏      | 134/426 [00:02\u003c00:03, 85.82it/s]\rLoading weights:  42%|████▏     | 180/426 [00:02\u003c00:02, 97.54it/s]\rLoading weights:  50%|████▉     | 211/426 [00:02\u003c00:02, 97.41it/s]\rLoading weights:  55%|█████▍    | 234/426 [00:02\u003c00:01, 102.69it/s]\rLoading weights:  60%|█████▉    | 254/426 [00:03\u003c00:01, 93.75it/s] \rLoading weights:  64%|██████▍   | 273/426 [00:03\u003c00:01, 100.73it/s]\rLoading weights:  68%|██████▊   | 291/426 [00:03\u003c00:01, 99.96it/s] \rLoading weights:  72%|███████▏  | 305/426 [00:03\u003c00:01, 99.30it/s]\rLoading weights:  74%|███████▍  | 317/426 [00:03\u003c00:01, 102.69it/s]\rLoading weights:  77%|███████▋  | 329/426 [00:03\u003c00:00, 105.24it/s]\rLoading weights:  80%|████████  | 341/426 [00:04\u003c00:00, 99.02it/s] \rLoading weights:  83%|████████▎ | 354/426 [00:04\u003c00:00, 103.61it/s]\rLoading weights:  86%|████████▌ | 366/426 [00:04\u003c00:00, 98.92it/s] \rLoading weights:  89%|████████▉ | 379/426 [00:04\u003c00:00, 105.87it/s]\rLoading weights:  93%|█████████▎| 397/426 [00:04\u003c00:00, 103.04it/s]\rLoading weights:  96%|█████████▋| 411/426 [00:04\u003c00:00, 96.87it/s] \rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 87.59it/s]\n"}
+,{"stream_name":"stdout","time":114.037192365,"data":"[19:40:43] modele   : Qwen/Qwen3.5-4B en float16, 2 copie(s) sur cuda:0, cuda:1, charge en 79 s\n"}
+,{"stream_name":"stderr","time":114.522235889,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":117.712122973,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":118.15579341,"data":"[19:40:47] fp16     : pic du flux residuel 79 (limite sure 30000)\n"}
+,{"stream_name":"stdout","time":118.155823573,"data":"[19:40:47] reprise  : 10 prompts deja moyennes, 0 ignores\n"}
+,{"stream_name":"stdout","time":118.155827758,"data":"[19:40:47] --- etape 1, fit de J_l ---\n"}
+,{"stream_name":"stdout","time":118.155830691,"data":"[19:40:47] couches  : 10 a 28 vers la couche 31, 1280 backward par prompt\n"}
+,{"stream_name":"stdout","time":118.15596794,"data":"[19:40:47] arret    : moyenne des 10 derniers ecarts \u003c 0.002, apres 100 prompts au moins\n"}
+,{"stream_name":"stderr","time":119.72675465,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:335.)\n"}
+,{"stream_name":"stderr","time":119.726788116,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stdout","time":338.0510877,"data":"[19:44:27]   fit   0%|          | 1/495 ETA 30:10:28   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.6943  time/prompt_s 209.8973  fit/mean_rel_change 0.0670  fit/window_mean_rel_change 0.1364  time/round_s 219.8939\n"}
+,{"stream_name":"stdout","time":1008.780569455,"data":"[19:55:38]   checkpoint : step 18, epoch ?\n"}
+,{"stream_name":"stdout","time":1232.466925356,"data":"[19:59:22]   step     20  fit/prompt_norm 1.6288  time/prompt_s 212.1057  fit/mean_rel_change 0.0460  fit/window_mean_rel_change 0.0556\n"}
+,{"stream_name":"stdout","time":2128.075169715,"data":"[20:14:17]   checkpoint : step 28, epoch ?\n"}
+,{"stream_name":"stdout","time":2352.153805802,"data":"[20:18:01]   step     30  fit/prompt_norm 1.5434  time/prompt_s 212.5566  fit/mean_rel_change 0.0260  fit/window_mean_rel_change 0.0427\n"}
+,{"stream_name":"stdout","time":3248.077065717,"data":"[20:32:57]   checkpoint : step 38, epoch ?\n"}
+,{"stream_name":"stdout","time":3472.029793006,"data":"[20:36:41]   step     40  fit/prompt_norm 1.5044  time/prompt_s 212.1813  fit/mean_rel_change 0.0209  fit/window_mean_rel_change 0.0254\n"}
+,{"stream_name":"stdout","time":4366.808312265,"data":"[20:51:36]   checkpoint : step 48, epoch ?\n"}
+,{"stream_name":"stdout","time":4590.709634889,"data":"[20:55:20]   step     50  fit/prompt_norm 1.5857  time/prompt_s 211.7389  fit/mean_rel_change 0.0212  fit/window_mean_rel_change 0.0219\n"}
+,{"stream_name":"stdout","time":5487.217213645,"data":"[21:10:16]   checkpoint : step 58, epoch ?\n"}
+,{"stream_name":"stdout","time":5711.574881846,"data":"[21:14:01]   step     60  fit/prompt_norm 1.4791  time/prompt_s 211.3988  fit/mean_rel_change 0.0135  fit/window_mean_rel_change 0.0164\n"}
+,{"stream_name":"stdout","time":5711.599540475,"data":"[21:14:01]   fit   5%|#         | 25/495 ETA 29:12:36   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.4791  time/prompt_s 211.3988  fit/mean_rel_change 0.0135  fit/window_mean_rel_change 0.0164  time/round_s 224.3814\n"}
+,{"stream_name":"stdout","time":6609.729843478,"data":"[21:28:59]   checkpoint : step 68, epoch ?\n"}
+,{"stream_name":"stdout","time":6833.622323734,"data":"[21:32:43]   step     70  fit/prompt_norm 1.6340  time/prompt_s 210.8765  fit/mean_rel_change 0.0146  fit/window_mean_rel_change 0.0161\n"}
+,{"stream_name":"stdout","time":7730.142450668,"data":"[21:47:39]   checkpoint : step 78, epoch ?\n"}
+,{"stream_name":"stdout","time":7954.320577081,"data":"[21:51:24]   step     80  fit/prompt_norm 1.4936  time/prompt_s 211.3461  fit/mean_rel_change 0.0104  fit/window_mean_rel_change 0.0123\n"}
+,{"stream_name":"stdout","time":8843.496151331,"data":"[22:06:13]   checkpoint : step 88, epoch ?\n"}
+,{"stream_name":"stdout","time":9065.158264801,"data":"[22:09:54]   step     90  fit/prompt_norm 1.4328  time/prompt_s 211.2683  fit/mean_rel_change 0.0085  fit/window_mean_rel_change 0.0101\n"}
+,{"stream_name":"stdout","time":9952.934153543,"data":"[22:24:42]   checkpoint : step 98, epoch ?\n"}
+,{"stream_name":"stdout","time":10174.498127815,"data":"[22:28:24]   step    100  fit/prompt_norm 1.5305  time/prompt_s 211.5702  fit/mean_rel_change 0.0084  fit/window_mean_rel_change 0.0087\n"}
+,{"stream_name":"stdout","time":11062.088044433,"data":"[22:43:11]   checkpoint : step 108, epoch ?\n"}
+,{"stream_name":"stdout","time":11283.630047952,"data":"[22:46:53]   step    110  fit/prompt_norm 1.4507  time/prompt_s 211.3865  fit/mean_rel_change 0.0071  fit/window_mean_rel_change 0.0091\n"}
+,{"stream_name":"stdout","time":11283.691340228,"data":"[22:46:53]   fit  10%|#         | 50/495 ETA 27:36:13   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.4507  time/prompt_s 211.3865  fit/mean_rel_change 0.0071  fit/window_mean_rel_change 0.0091  time/round_s 221.6022\n"}
+,{"stream_name":"stdout","time":12162.456969344,"data":"[23:01:32]   checkpoint : step 118, epoch ?\n"}
+,{"stream_name":"stdout","time":12382.401942186,"data":"[23:05:12]   step    120  fit/prompt_norm 1.4467  time/prompt_s 212.0356  fit/mean_rel_change 0.0076  fit/window_mean_rel_change 0.0083\n"}
+,{"stream_name":"stdout","time":13267.603779834,"data":"[23:19:57]   checkpoint : step 128, epoch ?\n"}
+,{"stream_name":"stdout","time":13488.672392746,"data":"[23:23:38]   step    130  fit/prompt_norm 1.4442  time/prompt_s 211.9592  fit/mean_rel_change 0.0073  fit/window_mean_rel_change 0.0079\n"}
+,{"stream_name":"stdout","time":14374.705695727,"data":"[23:38:24]   checkpoint : step 138, epoch ?\n"}
+,{"stream_name":"stdout","time":14596.671688008,"data":"[23:42:06]   step    140  fit/prompt_norm 1.4905  time/prompt_s 212.0754  fit/mean_rel_change 0.0064  fit/window_mean_rel_change 0.0070\n"}
+,{"stream_name":"stdout","time":15484.222476345,"data":"[23:56:53]   checkpoint : step 148, epoch ?\n"}
+,{"stream_name":"stdout","time":15705.870380798,"data":"[00:00:35]   step    150  fit/prompt_norm 1.5664  time/prompt_s 211.8811  fit/mean_rel_change 0.0057  fit/window_mean_rel_change 0.0066\n"}
+,{"stream_name":"stdout","time":16592.939121732,"data":"[00:15:22]   checkpoint : step 158, epoch ?\n"}
+,{"stream_name":"stdout","time":16815.024741939,"data":"[00:19:04]   step    160  fit/prompt_norm 1.6228  time/prompt_s 212.2833  fit/mean_rel_change 0.0058  fit/window_mean_rel_change 0.0058\n"}
+,{"stream_name":"stdout","time":16815.046235858,"data":"[00:19:04]   fit  15%|##        | 75/495 ETA 25:58:22   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.6228  time/prompt_s 212.2833  fit/mean_rel_change 0.0058  fit/window_mean_rel_change 0.0058  time/round_s 222.1062\n"}
+,{"stream_name":"stdout","time":17703.837156453,"data":"[00:33:53]   checkpoint : step 168, epoch ?\n"}
+,{"stream_name":"stdout","time":17925.925873104,"data":"[00:37:35]   step    170  fit/prompt_norm 1.5133  time/prompt_s 211.6101  fit/mean_rel_change 0.0055  fit/window_mean_rel_change 0.0066\n"}
+,{"stream_name":"stdout","time":18815.220364283,"data":"[00:52:24]   checkpoint : step 178, epoch ?\n"}
+,{"stream_name":"stdout","time":19037.190294913,"data":"[00:56:06]   step    180  fit/prompt_norm 1.5333  time/prompt_s 212.1502  fit/mean_rel_change 0.0056  fit/window_mean_rel_change 0.0053\n"}
+,{"stream_name":"stdout","time":19925.378506648,"data":"[01:10:55]   checkpoint : step 188, epoch ?\n"}
+,{"stream_name":"stdout","time":20147.747603565,"data":"[01:14:37]   step    190  fit/prompt_norm 1.5631  time/prompt_s 212.5310  fit/mean_rel_change 0.0049  fit/window_mean_rel_change 0.0068\n"}
+,{"stream_name":"stdout","time":21030.547204171,"data":"[01:29:20]   checkpoint : step 198, epoch ?\n"}
+,{"stream_name":"stdout","time":21246.915289798,"data":"[01:32:56]   step    200  fit/prompt_norm 1.7092  time/prompt_s 213.0490  fit/mean_rel_change 0.0056  fit/window_mean_rel_change 0.0066\n"}
+,{"stream_name":"stdout","time":22134.422754447,"data":"[01:47:44]   checkpoint : step 208, epoch ?\n"}
+,{"stream_name":"stdout","time":22134.422786733,"data":"[01:47:44]   fit  20%|##        | 99/495 ETA 24:27:45   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.4910  time/prompt_s 212.9663  fit/mean_rel_change 0.0045  fit/window_mean_rel_change 0.0055  time/round_s 222.3066\n"}
+,{"stream_name":"stdout","time":22356.654723999,"data":"[01:51:26]   step    210  fit/prompt_norm 1.5354  time/prompt_s 212.0958  fit/mean_rel_change 0.0054  fit/window_mean_rel_change 0.0055\n"}
+,{"stream_name":"stdout","time":23246.669495461,"data":"[02:06:16]   checkpoint : step 218, epoch ?\n"}
+,{"stream_name":"stdout","time":23469.405649183,"data":"[02:09:59]   step    220  fit/prompt_norm 1.7758  time/prompt_s 213.1796  fit/mean_rel_change 0.0049  fit/window_mean_rel_change 0.0045\n"}
+,{"stream_name":"stdout","time":24359.001192232,"data":"[02:24:48]   checkpoint : step 228, epoch ?\n"}
+,{"stream_name":"stdout","time":24581.447343866,"data":"[02:28:31]   step    230  fit/prompt_norm 1.6830  time/prompt_s 212.1694  fit/mean_rel_change 0.0048  fit/window_mean_rel_change 0.0043\n"}
+,{"stream_name":"stdout","time":25471.20461454,"data":"[02:43:20]   checkpoint : step 238, epoch ?\n"}
+,{"stream_name":"stdout","time":25693.642819306,"data":"[02:47:03]   step    240  fit/prompt_norm 1.5542  time/prompt_s 212.6966  fit/mean_rel_change 0.0038  fit/window_mean_rel_change 0.0042\n"}
+,{"stream_name":"stdout","time":26583.505771879,"data":"[03:01:53]   checkpoint : step 248, epoch ?\n"}
+,{"stream_name":"stdout","time":26805.224688948,"data":"[03:05:34]   step    250  fit/prompt_norm 1.6637  time/prompt_s 212.1623  fit/mean_rel_change 0.0051  fit/window_mean_rel_change 0.0038\n"}
+,{"stream_name":"stdout","time":27696.174583548,"data":"[03:20:25]   checkpoint : step 258, epoch ?\n"}
+,{"stream_name":"stdout","time":27696.174627861,"data":"[03:20:25]   fit  25%|###       | 124/495 ETA 22:55:11   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.4965  time/prompt_s 212.7981  fit/mean_rel_change 0.0029  fit/window_mean_rel_change 0.0035  time/round_s 222.7088\n"}
+,{"stream_name":"stdout","time":27919.024432583,"data":"[03:24:08]   step    260  fit/prompt_norm 1.4999  time/prompt_s 212.8999  fit/mean_rel_change 0.0033  fit/window_mean_rel_change 0.0033\n"}
+,{"stream_name":"stdout","time":28810.7276077,"data":"[03:39:00]   checkpoint : step 268, epoch ?\n"}
+,{"stream_name":"stdout","time":29033.534055327,"data":"[03:42:43]   step    270  fit/prompt_norm 1.4537  time/prompt_s 213.4295  fit/mean_rel_change 0.0029  fit/window_mean_rel_change 0.0033\n"}
+,{"stream_name":"stdout","time":29925.234397349,"data":"[03:57:34]   checkpoint : step 278, epoch ?\n"}
+,{"stream_name":"stdout","time":30148.385410089,"data":"[04:01:18]   step    280  fit/prompt_norm 1.5911  time/prompt_s 213.6683  fit/mean_rel_change 0.0035  fit/window_mean_rel_change 0.0032\n"}
+,{"stream_name":"stdout","time":31038.96871366,"data":"[04:16:08]   checkpoint : step 288, epoch ?\n"}
+,{"stream_name":"stdout","time":31262.050670006,"data":"[04:19:51]   step    290  fit/prompt_norm 1.5660  time/prompt_s 212.8852  fit/mean_rel_change 0.0034  fit/window_mean_rel_change 0.0033\n"}
+,{"stream_name":"stdout","time":32154.499927719,"data":"[04:34:44]   checkpoint : step 298, epoch ?\n"}
+,{"stream_name":"stdout","time":32377.140887992,"data":"[04:38:26]   step    300  fit/prompt_norm 1.5521  time/prompt_s 213.4537  fit/mean_rel_change 0.0037  fit/window_mean_rel_change 0.0032\n"}
+,{"stream_name":"stdout","time":33268.942486281,"data":"[04:53:18]   checkpoint : step 308, epoch ?\n"}
+,{"stream_name":"stdout","time":33268.942567271,"data":"[04:53:18]   fit  30%|###       | 149/495 ETA 21:23:01   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.5204  time/prompt_s 213.6008  fit/mean_rel_change 0.0032  fit/window_mean_rel_change 0.0032  time/round_s 223.1410\n"}
+,{"stream_name":"stdout","time":33491.501711545,"data":"[04:57:01]   step    310  fit/prompt_norm 1.6004  time/prompt_s 212.9418  fit/mean_rel_change 0.0034  fit/window_mean_rel_change 0.0031\n"}
+,{"stream_name":"stdout","time":34383.910721163,"data":"[05:11:53]   checkpoint : step 318, epoch ?\n"}
+,{"stream_name":"stdout","time":34607.285666536,"data":"[05:15:36]   step    320  fit/prompt_norm 1.5601  time/prompt_s 213.7844  fit/mean_rel_change 0.0029  fit/window_mean_rel_change 0.0031\n"}
+,{"stream_name":"stdout","time":35500.180778594,"data":"[05:30:29]   checkpoint : step 328, epoch ?\n"}
+,{"stream_name":"stdout","time":35723.879882046,"data":"[05:34:13]   step    330  fit/prompt_norm 1.4924  time/prompt_s 213.3147  fit/mean_rel_change 0.0027  fit/window_mean_rel_change 0.0031\n"}
+,{"stream_name":"stdout","time":36617.177356329,"data":"[05:49:06]   checkpoint : step 338, epoch ?\n"}
+,{"stream_name":"stdout","time":36840.653066127,"data":"[05:52:50]   step    340  fit/prompt_norm 1.6914  time/prompt_s 214.3809  fit/mean_rel_change 0.0032  fit/window_mean_rel_change 0.0027\n"}
+,{"stream_name":"stdout","time":37734.902897551,"data":"[06:07:44]   checkpoint : step 348, epoch ?\n"}
+,{"stream_name":"stdout","time":37958.174491565,"data":"[06:11:27]   step    350  fit/prompt_norm 1.5281  time/prompt_s 213.3900  fit/mean_rel_change 0.0024  fit/window_mean_rel_change 0.0030\n"}
+,{"stream_name":"stdout","time":38852.358091013,"data":"[06:26:22]   checkpoint : step 358, epoch ?\n"}
+,{"stream_name":"stdout","time":38852.358153911,"data":"[06:26:22]   fit  35%|####      | 174/495 ETA 19:50:57   model/residual_peak_fp16 79.0625  fit/prompt_norm 1.5447  time/prompt_s 213.2461  fit/mean_rel_change 0.0024  fit/window_mean_rel_change 0.0023  time/round_s 223.3967\n"}
+,{"stream_name":"stdout","time":39066.654437449,"data":"[06:29:56]   step    360  fit/prompt_norm 1.4549  time/prompt_s 213.6908  fit/mean_rel_change 0.0025  fit/window_mean_rel_change 0.0023\n"}
+,{"stream_name":"stdout","time":39958.564013461,"data":"[06:44:48]   checkpoint : step 368, epoch ?\n"}
+,{"stream_name":"stdout","time":40182.267902615,"data":"[06:48:31]   step    370  fit/prompt_norm 1.6544  time/prompt_s 213.9993  fit/mean_rel_change 0.0026  fit/window_mean_rel_change 0.0028\n"}
+,{"stream_name":"stdout","time":41077.509089482,"data":"[07:03:27]   checkpoint : step 378, epoch ?\n"}
+,{"stream_name":"stdout","time":41301.104609837,"data":"[07:07:10]   step    380  fit/prompt_norm 1.5007  time/prompt_s 214.1375  fit/mean_rel_change 0.0022  fit/window_mean_rel_change 0.0036\n"}
+,{"stream_name":"stdout","time":41748.917171953,"data":"[07:14:38]   checkpoint : step 384, epoch ?\n"}
+,{"stream_name":"stdout","time":41748.917220171,"data":"[07:14:38] arret propre : budget de temps atteint, reprise possible avec push --resume\n"}
+,{"stream_name":"stdout","time":41748.931279284,"data":"[07:14:38] --- arret propre, reprise avec push --resume en 11:35:23 ---\n"}
+,{"stream_name":"stdout","time":41748.931300114,"data":"[07:14:38] final    : model/residual_peak_fp16 79.0625  fit/prompt_norm 1.5187  time/prompt_s 213.8829  fit/mean_rel_change 0.0020  fit/window_mean_rel_change 0.0024  time/round_s 223.6929  gpu/max_memory_mb_0 9.953e+03  gpu/max_memory_mb_1 9.945e+03\n"}
+,{"stream_name":"stdout","time":41748.931514765,"data":"[07:14:38] modeles  : /kaggle/working/outputs/models/jlens-qwen3.5-4b_run-04_date-2026-11-26\n"}
+,{"stream_name":"stdout","time":41748.931525717,"data":"[07:14:38] courbes  : mlflow ui (depuis /kaggle/working)\n"}
+,{"stream_name":"stderr","time":41749.109589733,"data":"2026/11/26 07:14:38 INFO mlflow.system_metrics.system_metrics_monitor: Stopping system metrics monitoring...\n"}
+,{"stream_name":"stderr","time":41749.255533937,"data":"2026/11/26 07:14:38 INFO mlflow.system_metrics.system_metrics_monitor: Successfully terminated system metrics monitoring!\n"}
+,{"stream_name":"stderr","time":41758.033474123,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41758.033500401,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41758.285155357,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41758.285190672,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":41759.201158763,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":41759.899719948,"data":"[NbConvertApp] Writing 353650 bytes to __results__.html\n"}
+]

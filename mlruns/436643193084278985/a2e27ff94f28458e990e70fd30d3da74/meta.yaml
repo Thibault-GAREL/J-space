@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Loisir/Code_python/J-space_project/mlruns/436643193084278985/a2e27ff94f28458e990e70fd30d3da74/artifacts
+end_time: 1795673678814
+entry_point_name: ''
+experiment_id: '436643193084278985'
+lifecycle_stage: active
+run_id: a2e27ff94f28458e990e70fd30d3da74
+run_name: jlens-qwen3.5-4b_run-04
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795631960071
+status: 3
+tags: []
+user_id: root
