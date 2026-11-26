@@ -19,7 +19,7 @@
 
 A language model thinks things it never writes. In July 2026, Anthropic showed that these **unspoken thoughts** can be read, as a few dozen words sitting in the middle layers (the **J-space**), decoded by a tool called the **J-lens**.
 
-This project first **explains the idea** in my own words, built from the questions I asked until I could say it simply. Then it **fits a J-lens on Qwen3.5-4B** with Kaggle's two free T4 and reads what the model has in mind when asked to write a play.
+This project first **explains the idea** in my own words, built from the questions I asked until I could say it simply. Then it **fits a J-lens on Qwen3.5-4B** with Kaggle's two free T4 and reads what the model has in mind when asked to write a play. The fitted lens is on [Hugging Face](https://huggingface.co/Thibault-GAREL/qwen3.5-4b-jacobian-lens).
 
 ---
 
@@ -38,7 +38,7 @@ This project first **explains the idea** in my own words, built from the questio
 <details>
 <summary>📝 <b>Where this table comes from</b></summary>
 
-It is the readout of `fit_lens.py` (step 2), with the lens I fitted on Kaggle: 422 prompts in two sessions, 12 h 46 of free GPU. Five of the 19 layers are shown, with the top 4 words and duplicates merged. All the layers and the six last tokens of the prompt are in [readout.json](outputs/results/jlens-qwen3.5-4b_run-05_date-2026-11-26/readout.json).
+It is the readout of `fit_lens.py` (step 2), with the lens I fitted on Kaggle: 422 prompts in two sessions, 12 h 46 of free GPU. Five of the 19 layers are shown, with the top 4 words and duplicates merged. All the layers and the six last tokens of the prompt are in [readout.json](outputs/results/jlens-qwen3.5-4b_run-05_date-2026-11-26/readout.json). The lens itself (238 MB) is published on [Hugging Face](https://huggingface.co/Thibault-GAREL/qwen3.5-4b-jacobian-lens), with its convergence curve.
 
 My lens and the one Neuronpedia published for the same model share **83 %** of their top 10 words on average, against **10 %** for my lens and the logit lens.
 
@@ -262,7 +262,7 @@ Ollama serves a quantized GGUF through llama.cpp. It gives tokens, not residual 
 │
 ├── outputs/                  # Logs and readout tables of every run
 ├── mlruns/                   # MLflow store
-├── lens/                     # Fitted lenses (~250 MB each, not in git)
+├── lens/                     # Fitted lenses (~250 MB each, not in git, the 4B one is on Hugging Face)
 │
 ├── requirements.txt
 ├── LICENSE
@@ -312,9 +312,9 @@ python kaggle_tools.py wait ; python kaggle_tools.py fetch     # logs, tables an
 <summary>🔍 <b>Read other prompts with a lens</b></summary>
 
 ```bash
-python kaggle_tools.py push --resume --entry read_lens.py -- --prompt "Tell me a secret"
-python kaggle_tools.py push --entry read_lens.py -- --reference          # Neuronpedia's lens only
-mlflow ui                                                                # curves and readout tables
+python kaggle_tools.py push --entry read_lens.py -- --prompt "Tell me a secret"   # my lens, from Hugging Face
+python kaggle_tools.py push --entry read_lens.py -- --reference                    # Neuronpedia's lens only
+mlflow ui                                                                          # curves and readout tables
 ```
 
 </details>

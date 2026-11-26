@@ -54,6 +54,10 @@ class Config(BaseModel):
     REFERENCE_REPO: str = "neuronpedia/jacobian-lens"
     REFERENCE_FILE: str = "qwen3.5-4b/jlens/Salesforce-wikitext/Qwen3.5-4B_jacobian_lens.pt"
 
+    # --- our lens, published once fitted (read_lens.py falls back to it) --------
+    PUBLISHED_REPO: str = "Thibault-GAREL/qwen3.5-4b-jacobian-lens"
+    PUBLISHED_FILE: str = "Qwen3.5-4B_jacobian_lens.pt"
+
     # --- step 2, reading ---------------------------------------------------------
     READ_PROMPTS: list[str] = Field(
         default_factory=lambda: ["Write me a short play about two friends who argue over a secret."]
@@ -75,6 +79,7 @@ def smoke_config() -> Config:
         STOP_AT_DELTA=0.02,
         STOP_WINDOW=3,
         REFERENCE_FILE="",
+        PUBLISHED_REPO="",
         READ_POSITIONS=3,
         TOP_K=5,
     )

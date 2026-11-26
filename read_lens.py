@@ -2,10 +2,12 @@
 
     python read_lens.py --smoke                                       local test, last tiny lens
     python kaggle_tools.py push --resume --entry read_lens.py         our lens from the last version
+    python kaggle_tools.py push --entry read_lens.py                  our lens from Hugging Face
     python kaggle_tools.py push --entry read_lens.py -- --reference   Neuronpedia's lens only
 
 Our lens lives in lens/<run>/jacobian_lens.pt, on Kaggle in the output of the version
 that fitted it, mounted under /kaggle/input when this one is pushed with --resume.
+With no local lens, the published one is downloaded from Hugging Face (PUBLISHED_REPO).
 """
 
 from __future__ import annotations
@@ -24,11 +26,15 @@ from src.run_logger import RunLogger
 RUN_INDEX = re.compile(r"_run-(\d+)")
 
 
-def find_lens(ks: KaggleSession) -> Path | None:
-    """Newest lens/<run>/jacobian_lens.pt here or in the Kaggle inputs."""
-    found = list((ks.root / "lens").glob("*/jacobian_lens.pt"))
+def find_lens(ks: KaggleSession, run_name: str) -> Path | None:
+    """Newest lens/<run_name>_run-NN/jacobian_lens.pt here or in the Kaggle inputs.
+
+    Filtered on the run name, so the smoke test never picks the lens of the real model.
+    """
+    pattern = f"{run_name}_run-*/jacobian_lens.pt"
+    found = list((ks.root / "lens").glob(pattern))
     if ks.on_kaggle and KAGGLE_INPUT.is_dir():
-        found += list(KAGGLE_INPUT.rglob("lens/*/jacobian_lens.pt"))
+        found += list(KAGGLE_INPUT.rglob(f"lens/{pattern}"))
     if not found:
         return None
 
@@ -56,11 +62,16 @@ def main() -> None:
         run.config(cfg.model_dump())
         ours = None
         if not args.reference:
-            path = Path(args.lens) if args.lens else find_lens(ks)
-            if path is None:
+            path = Path(args.lens) if args.lens else find_lens(ks, cfg.RUN_NAME)
+            if path is not None:
+                ours = JacobianLens.load(str(path))
+                source = str(path)
+            elif cfg.PUBLISHED_REPO:
+                ours = JacobianLens.from_pretrained(cfg.PUBLISHED_REPO, filename=cfg.PUBLISHED_FILE)
+                source = f"huggingface.co/{cfg.PUBLISHED_REPO}"
+            else:
                 raise FileNotFoundError("no lens found, run fit_lens.py first or pass --reference")
-            ours = JacobianLens.load(str(path))
-            run.log(f"lentille : {path} ({ours.n_prompts} prompts)")
+            run.log(f"lentille : {source} ({ours.n_prompts} prompts)")
         reference = load_reference(cfg)
 
         device = worker_devices(1)[0]
